@@ -1,5 +1,6 @@
 import { effetsActeur, effetsNeutres } from "../helpers/effets.mjs";
 import { issueJet } from "../helpers/roll-issue.mjs";
+import { seuilSort } from "../helpers/seuil-sort.mjs";
 import { resoudreDomaineArts } from "../helpers/domaines-arts.mjs";
 import { appliquerModeJet, modeHistorique, modeJetCourant } from "../helpers/mode-jet.mjs";
 import {
@@ -1074,8 +1075,7 @@ export class AgoneActor extends Actor {
     if (!jet) return null;
     const { modif, seuilBonus, instantane } = jet;
 
-    const seuilEffectif = instantane ? seuilBase * 2 : seuilBase;
-    const seuilFinal = impro ? (seuilEffectif + seuilBonus) * 2 : seuilEffectif + seuilBonus;
+    const seuilFinal = seuilSort({ seuilBase, seuilBonus, instantane, impro });
 
     const bonusSaisonin = this._getBonusSaisonin();
     const roll = new Roll(
@@ -1091,11 +1091,11 @@ export class AgoneActor extends Actor {
       : aptitudeDomainLabel;
     const inst = _L("Instantane"), imp = _L("Improvise");
     let seuilCalc = "";
-    if (impro && instantane && seuilBonus > 0) seuilCalc = `((${seuilBase} × 2 + ${seuilBonus}) × 2, ${inst} + ${imp})`;
+    if (impro && instantane && seuilBonus > 0) seuilCalc = `(${seuilBase} × 2 × 2 + ${seuilBonus}, ${inst} + ${imp})`;
     else if (impro && instantane)              seuilCalc = `(${seuilBase} × 2 × 2, ${inst} + ${imp})`;
     else if (instantane && seuilBonus > 0)     seuilCalc = `(${seuilBase} × 2 + ${seuilBonus}, ${inst})`;
     else if (instantane)                       seuilCalc = `(${seuilBase} × 2, ${inst})`;
-    else if (impro && seuilBonus > 0)          seuilCalc = `((${seuilBase} + ${seuilBonus}) × 2, ${imp})`;
+    else if (impro && seuilBonus > 0)          seuilCalc = `(${seuilBase} × 2 + ${seuilBonus}, ${imp})`;
     else if (impro)                            seuilCalc = `(${seuilBase} × 2, ${imp})`;
     else if (seuilBonus > 0)                   seuilCalc = `(${seuilBase} + ${seuilBonus} ${_L("Augmente")})`;
     const seuilLabel = `${_L("Seuil")} : ${seuilFinal}${seuilCalc ? ` ${seuilCalc}` : ""}`;

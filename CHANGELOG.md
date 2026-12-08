@@ -3,6 +3,14 @@
 Toutes les évolutions notables du système Agone pour Foundry VTT.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent la numérotation de `system.json`.
 
+## [1.11.1] — 2026-12-08
+
+### Corrigé
+- **Magie** : seuil d'un sort improvisé augmenté : le seuil de base est doublé d'abord, puis l'augmentation s'ajoute (10 augmenté de 5 → 10 × 2 + 5 = 25, et non (10 + 5) × 2 = 30). Même règle pour un sort à la fois instantané et improvisé (10 × 2 × 2 + 5). La carte de chat affiche le calcul dans cet ordre.
+
+### Tests
+- Tests unitaires du calcul du seuil de sort (`seuilSort`).
+
 ## [1.11.0] — 2026-11-18
 
 Revue complète du système : corrections de jeu, protections contre les pertes de données, sécurité, accessibilité, outillage. Deux migrations s'appliquent à la première connexion du MJ.
