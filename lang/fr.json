@@ -12,6 +12,10 @@
     "BienfaitNom": "Bienfait",
     "NiveauN": "Niveau {n}",
     "ModeSombre": "Mode sombre",
+    "TailleTexte": "Taille du texte des fenêtres Agone (%)",
+    "TailleTexteHint": "Agrandit ou réduit le contenu des fiches, des navigateurs de compendium et des autres fenêtres du système. Se règle aussi avec les boutons loupe de la barre d’outils Agone.",
+    "TexteAgrandir": "Agrandir le texte des fenêtres Agone",
+    "TexteReduire": "Réduire le texte des fenêtres Agone",
     "CreerObjetPersonnalise": "Créer un objet personnalisé",
     "CreerObjetErreur": "Impossible de créer l'objet personnalisé.",
 

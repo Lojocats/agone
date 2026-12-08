@@ -3,6 +3,15 @@
 Toutes les évolutions notables du système Agone pour Foundry VTT.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent la numérotation de `system.json`.
 
+## [1.12.0] — 2026-12-08
+
+### Ajouté
+- **Fenêtres** : taille du texte réglable pour toutes les fenêtres Agone (fiches, navigateurs de compendium, calendrier, tracker de combat…), de 80 à 150 %, par joueur. Boutons loupe dans la barre d’outils Agone et réglage « Taille du texte des fenêtres Agone » dans les paramètres.
+- **Compétences** : l’XP mise en réserve sur une compétence s’affiche sur sa carte (badge tirelire), comme pour les attributs et les aspects.
+
+### Tests
+- Tests unitaires du calcul de la taille du texte (`tailleTexteSuivante`) ; test Quench des boutons de la barre d’outils.
+
 ## [1.11.1] — 2026-12-08
 
 ### Corrigé

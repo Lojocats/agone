@@ -62,6 +62,7 @@
               <label class="comp-card-stat-lbl">{{localize "AGONE.Score"}}</label>
               <input type="number" name="items.{{comp.id}}.system.score" value="{{comp.system.score}}"
                      class="stat-num inline-edit" data-item-id="{{comp.id}}" data-field="system.score" />
+              {{#if comp.reserve}}<span class="reserve-badge" data-tooltip="{{comp.reserve.tooltip}}"><i class="fas fa-piggy-bank"></i> {{comp.reserve.valeur}}</span>{{/if}}
               {{#if @root.showLevelUpAspect}}<label class="comp-card-stat-lbl">{{localize "AGONE.Exp"}}</label>
               <input type="number" name="items.{{comp.id}}.system.exp" value="{{comp.system.exp}}"
                      class="stat-num inline-edit" data-item-id="{{comp.id}}" data-field="system.exp" />{{/if}}

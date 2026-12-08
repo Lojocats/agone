@@ -38,6 +38,7 @@ import { CalendrierWidget }    from "./apps/calendrier-widget.mjs";
 import { DomainesArtsConfig }  from "./apps/domaines-arts-config.mjs";
 import { AgoreCombatTracker }  from "./apps/combat-tracker.mjs";
 import { creerObjetPersonnalise } from "./apps/objet-personnalise.mjs";
+import { TAILLE_TEXTE, tailleTexteSuivante } from "./helpers/taille-texte.mjs";
 import { CompagnonSheet } from "./sheets/compagnon-sheet.mjs";
 import { DemonSheet }     from "./sheets/demon-sheet.mjs";
 import { PnjSheet }       from "./sheets/pnj-sheet.mjs";
@@ -139,6 +140,17 @@ Hooks.once("init", () => {
     type: String,
     default: "auto",
   });
+  // ── Taille du texte des fenêtres Agone (par joueur) ─────────────────────
+  game.settings.register("agone", "tailleTexte", {
+    name: "AGONE.TailleTexte",
+    hint: "AGONE.TailleTexteHint",
+    scope: "client", config: true,
+    type: Number,
+    range: { min: TAILLE_TEXTE.min, max: TAILLE_TEXTE.max, step: TAILLE_TEXTE.pas },
+    default: TAILLE_TEXTE.defaut,
+    onChange: () => _appliquerTailleTexte(),
+  });
+
   // ── Domaines d'Arts Magiques personnalisés ─────────────────────────────
   game.settings.register("agone", "domainesArtsCustom", {
     scope: "world", config: false,
@@ -333,6 +345,17 @@ function _applyAgoneTheme() {
   document.body.classList.toggle("agone-dark", _agoneThemeEffectif() === "dark");
 }
 
+/** Taille du texte des fenêtres Agone : variable CSS lue par le zoom de leur contenu (css/base.css). */
+function _appliquerTailleTexte() {
+  const taille = game.settings.get("agone", "tailleTexte") ?? TAILLE_TEXTE.defaut;
+  document.body.style.setProperty("--agone-zoom", String(taille / 100));
+}
+
+/** Agrandit (1), réduit (-1) ou rétablit (0) le texte des fenêtres Agone. */
+function _changerTailleTexte(sens) {
+  return game.settings.set("agone", "tailleTexte", tailleTexteSuivante(game.settings.get("agone", "tailleTexte"), sens));
+}
+
 /* ============================================================================
  * READY HOOK
  * ========================================================================= */
@@ -354,8 +377,9 @@ Hooks.once("ready", async () => {
   game.agone.calendrierWidget = new CalendrierWidget();
   game.agone.calendrierWidget.render(true);
 
-  // Applique le thème au démarrage
+  // Applique le thème et la taille du texte au démarrage
   _applyAgoneTheme();
+  _appliquerTailleTexte();
   window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => _applyAgoneTheme());
   // Réglages client (thème Agone, thème d'interface Foundry) : pas de hook updateSetting
   Hooks.on("clientSettingChanged", key => {
@@ -716,6 +740,22 @@ Hooks.on("getSceneControlButtons", (controls) => {
           // Un clic fixe le thème choisi (il ne suit plus l'interface Foundry)
           game.settings.set("agone", "agoneTheme", active ? "dark" : "light").then(() => _applyAgoneTheme());
         },
+      },
+      texteAgrandir: {
+        name: "texteAgrandir",
+        title: game.i18n.localize("AGONE.TexteAgrandir"),
+        icon: "fas fa-magnifying-glass-plus",
+        order: 5,
+        button: true,
+        onChange: () => _changerTailleTexte(1),
+      },
+      texteReduire: {
+        name: "texteReduire",
+        title: game.i18n.localize("AGONE.TexteReduire"),
+        icon: "fas fa-magnifying-glass-minus",
+        order: 6,
+        button: true,
+        onChange: () => _changerTailleTexte(-1),
       },
     },
   };

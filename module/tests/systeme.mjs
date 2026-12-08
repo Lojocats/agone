@@ -152,6 +152,25 @@ export function systemeBatch({ describe, it, assert }) {
       assert.equal(new Set(ordres).size, ordres.length, "ordres distincts");
     });
 
+    it("les boutons loupe changent la taille du texte des fenêtres Agone (réglage et variable CSS)", async () => {
+      const controls = {};
+      Hooks.callAll("getSceneControlButtons", controls);
+      const { texteAgrandir, texteReduire } = controls.agone.tools;
+      assert.ok(texteAgrandir && texteReduire, "outils texteAgrandir / texteReduire");
+      const avant = game.settings.get("agone", "tailleTexte");
+      try {
+        await game.settings.set("agone", "tailleTexte", 100);
+        await texteAgrandir.onChange();
+        assert.equal(game.settings.get("agone", "tailleTexte"), 110);
+        assert.equal(document.body.style.getPropertyValue("--agone-zoom"), "1.1");
+        await texteReduire.onChange();
+        await texteReduire.onChange();
+        assert.equal(game.settings.get("agone", "tailleTexte"), 90);
+      } finally {
+        await game.settings.set("agone", "tailleTexte", avant);
+      }
+    });
+
     /** Remplace temporairement Item.implementation.createDialog (capture des arguments, annulation). */
     async function avecDialogueStub(fn) {
       const cls = Item.implementation;

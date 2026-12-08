@@ -90,6 +90,13 @@
   box-sizing: border-box;
 }
 
+/* ── Taille du texte (réglage client « tailleTexte ») ────────── */
+/* --agone-zoom est posé sur <body> au démarrage et au changement du réglage.
+   Les polices sont en px : on zoome tout le contenu des fenêtres Agone.      */
+.application.agone > .window-content {
+  zoom: var(--agone-zoom, 1);
+}
+
 /* ── Foundry v14 dark mode isolation ─────────────────────── */
 /* Foundry v14 applique color-scheme:dark + --input-background-color sombre
    sur toutes les fenêtres. On force le thème clair dans l'espace Agone.     */

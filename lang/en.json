@@ -1,6 +1,10 @@
 ﻿{
   "AGONE": {
     "ModeSombre": "Dark mode",
+    "TailleTexte": "Agone windows text size (%)",
+    "TailleTexteHint": "Enlarges or shrinks the content of the sheets, compendium browsers and other system windows. Can also be set with the magnifier buttons of the Agone toolbar.",
+    "TexteAgrandir": "Larger text in Agone windows",
+    "TexteReduire": "Smaller text in Agone windows",
     "CreerObjetPersonnalise": "Create a custom item",
     "CreerObjetErreur": "Could not create the custom item.",
     "BonusSpecialite": "Specialty bonus",

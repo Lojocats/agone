@@ -253,7 +253,11 @@ export const ProgressionMixin = Base => class extends Base {
       reserveTotale += exp;
       if (exp > 0) context.reserveCarac[k] = { valeur: exp, tooltip: game.i18n.format("AGONE.ReserveLocaleTooltip", { n: exp }) };
     }
-    for (const c of context.competences) reserveTotale += c.system.exp ?? 0;
+    for (const c of context.competences) {
+      const exp = c.system.exp ?? 0;
+      reserveTotale += exp;
+      c.reserve = exp > 0 ? { valeur: exp, tooltip: game.i18n.format("AGONE.ReserveLocaleTooltip", { n: exp }) } : null;
+    }
 
     // ── Panneau d'état (haut de fiche, visible par qui peut modifier la fiche) ──────────────────
     if (system.modeCreation) {
