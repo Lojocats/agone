@@ -161,7 +161,7 @@
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--agone-gold);
+  color: var(--agone-txt-or, #7a5a00);
   border-bottom: 1px solid var(--agone-gold);
   margin: 0 0 2px 0;
   padding-bottom: 2px;

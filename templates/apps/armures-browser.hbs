@@ -59,10 +59,10 @@
           <td class="arb-malus">{{#if item.malusPer}}-{{item.malusPer}}{{else}}0{{/if}}</td>
           <td class="arb-action">
             {{#if item.hasInActor}}
-            <i class="fas fa-check arb-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
+            <i role="img" aria-label='{{localize "AGONE.Browser.DejaPosse"}}' class="fas fa-check arb-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
             {{else}}
             <button type="button" class="arb-add-btn btn-icon" data-action="addArmure" data-tooltip='{{localize "AGONE.Browser.AjouterPersonnage"}}' aria-label='{{localize "AGONE.Browser.AjouterPersonnage"}}'>
-              <i class="fas fa-plus"></i>
+              <i aria-hidden="true" class="fas fa-plus"></i>
             </button>
             {{/if}}
           </td>

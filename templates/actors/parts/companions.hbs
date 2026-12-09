@@ -3,7 +3,7 @@
   {{#if isOwner}}
   <div class="companions-drop-zone{{#if companions.length}} has-items{{/if}}"
        data-tooltip="{{localize 'AGONE.CompagnonDropHint'}}">
-    <i class="fas fa-user-plus"></i> {{localize "AGONE.CompagnonDropHint"}}
+    <i class="fas fa-user-plus" aria-hidden="true"></i> {{localize "AGONE.CompagnonDropHint"}}
   </div>
   {{/if}}
 
@@ -14,7 +14,7 @@
 
       <!-- Portrait + type badge -->
       <div class="cmp-portrait-wrap">
-        <img class="cmp-portrait" src="{{img}}" data-tooltip="{{localize 'AGONE.Ouvrir'}} {{name}}" />
+        <img class="cmp-portrait" src="{{img}}" alt="{{name}}" data-tooltip="{{localize 'AGONE.Ouvrir'}} {{name}}" />
         <span class="cmp-type-badge cmp-type-{{type}}">{{type}}</span>
       </div>
 
@@ -31,11 +31,11 @@
           <div class="cmp-actions">
             <button type="button" class="companion-open cmp-btn" data-uuid="{{uuid}}"
                     data-tooltip="{{localize 'AGONE.Ouvrir'}}" aria-label="{{localize 'AGONE.Ouvrir'}}">
-              <i class="fas fa-external-link-alt"></i>
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i>
             </button>
             <button type="button" class="companion-remove cmp-btn cmp-btn-remove" data-uuid="{{uuid}}"
                     data-tooltip="{{localize 'AGONE.Retirer'}}" aria-label="{{localize 'AGONE.Retirer'}}">
-              <i class="fas fa-times"></i>
+              <i class="fas fa-times" aria-hidden="true"></i>
             </button>
           </div>
           {{/if}}
@@ -47,7 +47,7 @@
             <span class="cmp-pdv-label" data-tooltip='{{localize "AGONE.PdV"}}'>{{localize "AGONE.Abr.PdV"}}</span>
             <span class="cmp-pdv-nums">{{pdvVal}} / {{pdvMax}}</span>
             {{#if bgMalus}}<span class="cmp-bg-malus">{{bgMalus}}</span>{{/if}}
-            {{#if bcActive}}<span class="cmp-bc-badge"><i class="fas fa-skull"></i></span>{{/if}}
+            {{#if bcActive}}<span class="cmp-bc-badge"><i class="fas fa-skull" aria-hidden="true"></i></span>{{/if}}
           </div>
           <div class="cmp-pdv-track">
             <div class="cmp-pdv-fill" style="width:{{pdvPct}}%; background:{{pdvColor}};"></div>
@@ -57,9 +57,9 @@
         <!-- Blessures graves -->
         {{#if (or bg1 bg2 bg3)}}
         <div class="cmp-bg-row">
-          <span class="cmp-bg-dot {{#if bg1}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=1 malus="-2"}}'>1</span>
-          <span class="cmp-bg-dot {{#if bg2}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=2 malus="-6"}}'>2</span>
-          <span class="cmp-bg-dot {{#if bg3}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=3 malus="-12"}}'>3</span>
+          <span class="cmp-bg-dot {{#if bg1}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=1 malus="-2"}}' role="img" tabindex="0" aria-label='{{localize "AGONE.Abr.BlessureGrave" n=1 malus="-2"}}{{#if bg1}} ({{localize "AGONE.A11y.Actif"}}){{/if}}'>1</span>
+          <span class="cmp-bg-dot {{#if bg2}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=2 malus="-6"}}' role="img" tabindex="0" aria-label='{{localize "AGONE.Abr.BlessureGrave" n=2 malus="-6"}}{{#if bg2}} ({{localize "AGONE.A11y.Actif"}}){{/if}}'>2</span>
+          <span class="cmp-bg-dot {{#if bg3}}bg-active{{/if}}" data-tooltip='{{localize "AGONE.Abr.BlessureGrave" n=3 malus="-12"}}' role="img" tabindex="0" aria-label='{{localize "AGONE.Abr.BlessureGrave" n=3 malus="-12"}}{{#if bg3}} ({{localize "AGONE.A11y.Actif"}}){{/if}}'>3</span>
         </div>
         {{/if}}
 

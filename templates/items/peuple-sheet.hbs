@@ -1,8 +1,8 @@
 <form class="agone sheet item peuple" autocomplete="off">
   <header class="sheet-header item-header">
-    <img class="item-image" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="item-image" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
     <div class="header-details">
-      <h1><input name="name" type="text" value="{{item.name}}" /></h1>
+      <h1><input aria-label='{{localize "AGONE.Nom"}}' name="name" type="text" value="{{item.name}}" /></h1>
     </div>
   </header>
 
@@ -21,19 +21,19 @@
           <h3 class="section-title">{{localize "AGONE.InfosBase"}}</h3>
           <div class="peuple-row">
             <label>{{localize "AGONE.TAI"}}</label>
-            <input type="number" name="system.taiBase" value="{{system.taiBase}}" class="stat-num" />
+            <input aria-label='{{localize "AGONE.TAI"}}' type="number" name="system.taiBase" value="{{system.taiBase}}" class="stat-num" />
           </div>
           <div class="peuple-row">
             <label>{{localize "AGONE.MV"}}</label>
-            <input type="number" name="system.mvBase" value="{{system.mvBase}}" class="stat-num" />
+            <input aria-label='{{localize "AGONE.MV"}}' type="number" name="system.mvBase" value="{{system.mvBase}}" class="stat-num" />
           </div>
           <div class="peuple-row">
             <label>{{localize "AGONE.VitesseVol"}}</label>
-            <input type="number" name="system.mvVolBase" value="{{system.mvVolBase}}" class="stat-num" />
+            <input aria-label='{{localize "AGONE.VitesseVol"}}' type="number" name="system.mvVolBase" value="{{system.mvVolBase}}" class="stat-num" />
           </div>
           <div class="peuple-row">
             <label>{{localize "AGONE.SaisonDefaut"}}</label>
-            <select name="system.saisonDefaut">
+            <select aria-label='{{localize "AGONE.SaisonDefaut"}}' name="system.saisonDefaut">
               <option value="" {{#if (eq system.saisonDefaut "")}}selected{{/if}}>—</option>
               <option value="printemps" {{#if (eq system.saisonDefaut "printemps")}}selected{{/if}}>{{localize "AGONE.Printemps"}}</option>
               <option value="ete"       {{#if (eq system.saisonDefaut "ete")}}selected{{/if}}>{{localize "AGONE.Ete"}}</option>
@@ -47,15 +47,15 @@
           <h3 class="section-title">{{localize "AGONE.BonusAspects"}}</h3>
           <div class="peuple-row">
             <label>{{localize "AGONE.Corps"}}</label>
-            <input type="number" name="system.corpsBonus" value="{{system.corpsBonus}}" class="stat-num bonus-input" />
+            <input aria-label='{{localize "AGONE.Corps"}}' type="number" name="system.corpsBonus" value="{{system.corpsBonus}}" class="stat-num bonus-input" />
           </div>
           <div class="peuple-row">
             <label>{{localize "AGONE.Esprit"}}</label>
-            <input type="number" name="system.espritBonus" value="{{system.espritBonus}}" class="stat-num bonus-input" />
+            <input aria-label='{{localize "AGONE.Esprit"}}' type="number" name="system.espritBonus" value="{{system.espritBonus}}" class="stat-num bonus-input" />
           </div>
           <div class="peuple-row">
             <label>{{localize "AGONE.Ame"}}</label>
-            <input type="number" name="system.ameBonus" value="{{system.ameBonus}}" class="stat-num bonus-input" />
+            <input aria-label='{{localize "AGONE.Ame"}}' type="number" name="system.ameBonus" value="{{system.ameBonus}}" class="stat-num bonus-input" />
           </div>
         </div>
 
@@ -69,51 +69,51 @@
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Agilite"}}</label>
-            <input type="number" name="system.agiliteBonus" value="{{system.agiliteBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.agiliteMin"   value="{{system.agiliteMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.agiliteMax"   value="{{system.agiliteMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Agilite"}}' type="number" name="system.agiliteBonus" value="{{system.agiliteBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Agilite"}} {{localize "AGONE.Min"}}' type="number" name="system.agiliteMin"   value="{{system.agiliteMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Agilite"}} {{localize "AGONE.Max"}}' type="number" name="system.agiliteMax"   value="{{system.agiliteMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Force"}}</label>
-            <input type="number" name="system.forceBonus" value="{{system.forceBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.forceMin"   value="{{system.forceMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.forceMax"   value="{{system.forceMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Force"}}' type="number" name="system.forceBonus" value="{{system.forceBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Force"}} {{localize "AGONE.Min"}}' type="number" name="system.forceMin"   value="{{system.forceMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Force"}} {{localize "AGONE.Max"}}' type="number" name="system.forceMax"   value="{{system.forceMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Perception"}}</label>
-            <input type="number" name="system.perceptionBonus" value="{{system.perceptionBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.perceptionMin"   value="{{system.perceptionMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.perceptionMax"   value="{{system.perceptionMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Perception"}}' type="number" name="system.perceptionBonus" value="{{system.perceptionBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Perception"}} {{localize "AGONE.Min"}}' type="number" name="system.perceptionMin"   value="{{system.perceptionMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Perception"}} {{localize "AGONE.Max"}}' type="number" name="system.perceptionMax"   value="{{system.perceptionMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Resistance"}}</label>
-            <input type="number" name="system.resistanceBonus" value="{{system.resistanceBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.resistanceMin"   value="{{system.resistanceMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.resistanceMax"   value="{{system.resistanceMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Resistance"}}' type="number" name="system.resistanceBonus" value="{{system.resistanceBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Resistance"}} {{localize "AGONE.Min"}}' type="number" name="system.resistanceMin"   value="{{system.resistanceMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Resistance"}} {{localize "AGONE.Max"}}' type="number" name="system.resistanceMax"   value="{{system.resistanceMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Intelligence"}}</label>
-            <input type="number" name="system.intelligenceBonus" value="{{system.intelligenceBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.intelligenceMin"   value="{{system.intelligenceMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.intelligenceMax"   value="{{system.intelligenceMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Intelligence"}}' type="number" name="system.intelligenceBonus" value="{{system.intelligenceBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Intelligence"}} {{localize "AGONE.Min"}}' type="number" name="system.intelligenceMin"   value="{{system.intelligenceMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Intelligence"}} {{localize "AGONE.Max"}}' type="number" name="system.intelligenceMax"   value="{{system.intelligenceMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Volonte"}}</label>
-            <input type="number" name="system.volonteBonus" value="{{system.volonteBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.volonteMin"   value="{{system.volonteMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.volonteMax"   value="{{system.volonteMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Volonte"}}' type="number" name="system.volonteBonus" value="{{system.volonteBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Volonte"}} {{localize "AGONE.Min"}}' type="number" name="system.volonteMin"   value="{{system.volonteMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Volonte"}} {{localize "AGONE.Max"}}' type="number" name="system.volonteMax"   value="{{system.volonteMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Charisma"}}</label>
-            <input type="number" name="system.charismaBonus" value="{{system.charismaBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.charismaMin"   value="{{system.charismaMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.charismaMax"   value="{{system.charismaMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Charisma"}}' type="number" name="system.charismaBonus" value="{{system.charismaBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Charisma"}} {{localize "AGONE.Min"}}' type="number" name="system.charismaMin"   value="{{system.charismaMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Charisma"}} {{localize "AGONE.Max"}}' type="number" name="system.charismaMax"   value="{{system.charismaMax}}"   class="bonus-input" placeholder="—" />
           </div>
           <div class="peuple-row">
             <label class="peuple-row-label">{{localize "AGONE.Attribut.Creativite"}}</label>
-            <input type="number" name="system.creativiteBonus" value="{{system.creativiteBonus}}" class="bonus-input" placeholder="0" />
-            <input type="number" name="system.creativiteMin"   value="{{system.creativiteMin}}"   class="bonus-input" placeholder="—" />
-            <input type="number" name="system.creativiteMax"   value="{{system.creativiteMax}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Creativite"}}' type="number" name="system.creativiteBonus" value="{{system.creativiteBonus}}" class="bonus-input" placeholder="0" />
+            <input aria-label='{{localize "AGONE.Attribut.Creativite"}} {{localize "AGONE.Min"}}' type="number" name="system.creativiteMin"   value="{{system.creativiteMin}}"   class="bonus-input" placeholder="—" />
+            <input aria-label='{{localize "AGONE.Attribut.Creativite"}} {{localize "AGONE.Max"}}' type="number" name="system.creativiteMax"   value="{{system.creativiteMax}}"   class="bonus-input" placeholder="—" />
           </div>
         </div>
 

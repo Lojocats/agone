@@ -347,7 +347,7 @@
 .agone .item-create {
   background: transparent;
   border: 1px solid var(--agone-gold);
-  color: var(--agone-gold);
+  color: var(--agone-txt-or, #7a5a00);
   border-radius: var(--radius);
   width: 26px;
   height: 26px;
@@ -557,11 +557,11 @@
 .agone .na-score { font-size: 11px; color: var(--agone-brown); }
 .agone .na-malus { color: var(--agone-red); font-size: 10px; font-style: normal; }
 .agone .na-apprendre-btn {
-  border-color: var(--agone-gold);
-  color: var(--agone-gold);
-  opacity: 0.6;
+  border-color: var(--agone-txt-or, #7a5a00);
+  color: var(--agone-txt-or, #7a5a00);
+  opacity: 0.9;
 }
-.agone .na-apprendre-btn:hover { opacity: 1; background: var(--agone-gold); color: #fff; /* fixe : texte blanc sur doré */ }
+.agone .na-apprendre-btn:hover { opacity: 1; background: var(--agone-gold); color: #2a1a08; /* fixe : texte foncé sur doré (l'or est clair dans les deux modes) */ }
 
 /* ── Compétences — grille par domaine ───────────────────── */
 .agone .comp-groups-container {
@@ -754,7 +754,7 @@
   border-color: rgba(var(--agone-brun-rgb), 0.18);
 }
 .agone .comp-card--na .comp-card-name {
-  color: var(--agone-txt-pale);
+  color: var(--agone-txt-brun-clair, #7a5c3a);
   font-weight: 500;
 }
 .agone .comp-card--na .comp-card-name:hover { color: var(--agone-gold); }

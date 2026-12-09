@@ -1,8 +1,8 @@
 <form class="agone sheet item competence" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
     <div class="header-fields">
-      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomCompetence"}}' /></h1>
+      <h1 class="charname"><input aria-label='{{localize "AGONE.NomCompetence"}}' name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomCompetence"}}' /></h1>
     </div>
   </header>
   <section class="sheet-body">
@@ -10,7 +10,7 @@
       <div class="form-group">
         <label>{{localize "AGONE.Domaine"}}</label>
         {{#if (eq item.name "Arts Magiques")}}
-        <input type="text" name="system.domaine" value="{{system.domaine}}"
+        <input aria-label='{{localize "AGONE.Domaine"}}' type="text" name="system.domaine" value="{{system.domaine}}"
                list="agone-arts-domaines" placeholder='{{localize "AGONE.Ui.Exemple" valeur="Accord"}}' />
         <datalist id="agone-arts-domaines">
           {{#each artsDomainOptions as |opt|}}
@@ -18,7 +18,7 @@
           {{/each}}
         </datalist>
         {{else if (eq item.name "Musique")}}
-        <input type="text" name="system.domaine" value="{{system.domaine}}"
+        <input aria-label='{{localize "AGONE.Domaine"}}' type="text" name="system.domaine" value="{{system.domaine}}"
                list="agone-music-domaines" placeholder='{{localize "AGONE.Ui.Exemple" valeur="harpe"}}' />
         <datalist id="agone-music-domaines">
           {{#each musicDomainOptions as |opt|}}
@@ -26,7 +26,7 @@
           {{/each}}
         </datalist>
         {{else if (eq item.name "Saisons")}}
-        <input type="text" name="system.domaine" value="{{system.domaine}}"
+        <input aria-label='{{localize "AGONE.Domaine"}}' type="text" name="system.domaine" value="{{system.domaine}}"
                list="agone-saison-domaines" placeholder='{{localize "AGONE.Ui.Exemple" valeur="printemps"}}' />
         <datalist id="agone-saison-domaines">
           {{#each saisonDomainOptions as |opt|}}
@@ -34,7 +34,7 @@
           {{/each}}
         </datalist>
         {{else if (eq item.name "Résonance")}}
-        <input type="text" name="system.domaine" value="{{system.domaine}}"
+        <input aria-label='{{localize "AGONE.Domaine"}}' type="text" name="system.domaine" value="{{system.domaine}}"
                list="agone-resonance-domaines" placeholder='{{localize "AGONE.Ui.Exemple" valeur="jorniste"}}' />
         <datalist id="agone-resonance-domaines">
           {{#each resonanceDomainOptions as |opt|}}
@@ -42,16 +42,16 @@
           {{/each}}
         </datalist>
         {{else}}
-        <input type="text" name="system.domaine" value="{{system.domaine}}" />
+        <input aria-label='{{localize "AGONE.Domaine"}}' type="text" name="system.domaine" value="{{system.domaine}}" />
         {{/if}}
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Specialite"}}</label>
-        <input type="text" name="system.specialite" value="{{system.specialite}}" />
+        <input aria-label='{{localize "AGONE.Specialite"}}' type="text" name="system.specialite" value="{{system.specialite}}" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.AttributLie"}}</label>
-        <select name="system.attributLie">
+        <select aria-label='{{localize "AGONE.AttributLie"}}' name="system.attributLie">
           <option value="agilite"     {{#if (eq system.attributLie "agilite")}}selected{{/if}}>{{localize "AGONE.Attribut.Agilite"}}</option>
           <option value="force"       {{#if (eq system.attributLie "force")}}selected{{/if}}>{{localize "AGONE.Attribut.Force"}}</option>
           <option value="perception"  {{#if (eq system.attributLie "perception")}}selected{{/if}}>{{localize "AGONE.Attribut.Perception"}}</option>
@@ -66,11 +66,11 @@
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Score"}}</label>
-        <input type="number" name="system.score" value="{{system.score}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.Score"}}' type="number" name="system.score" value="{{system.score}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Exp"}}</label>
-        <input type="number" name="system.exp" value="{{system.exp}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.Exp"}}' type="number" name="system.exp" value="{{system.exp}}" class="stat-num" />
       </div>
     </div>
     <div class="form-group description-group">

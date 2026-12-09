@@ -1,5 +1,16 @@
 ﻿{
   "AGONE": {
+    "A11y": {
+      "Actuel": "current",
+      "Maximum": "maximum",
+      "Courante": "current",
+      "Totale": "total",
+      "BonusDePdV": "+1d10 bonus to HP",
+      "Actif": "active",
+      "ModifierImage": "Change image",
+      "StatEffet": "Modified statistic"
+    },
+
     "ModeSombre": "Dark mode",
     "TailleTexte": "Agone windows text size (%)",
     "TailleTexteHint": "Enlarges or shrinks the content of the sheets, compendium browsers and other system windows. Can also be set with the magnifier buttons of the Agone toolbar.",

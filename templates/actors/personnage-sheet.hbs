@@ -1,22 +1,22 @@
 <form class="agone sheet {{actor.type}}" autocomplete="off">
   <header class="sheet-header">
     <div class="header-portrait">
-      <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" data-tooltip="{{actor.name}}" />
+      <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" role="button" tabindex="0" aria-label="{{localize 'AGONE.A11y.ModifierImage'}}" data-action="editImage" data-edit="img" data-tooltip="{{actor.name}}" />
     </div>
     <div class="header-fields">
       <h1 class="charname">
-        <input name="name" type="text" value="{{actor.name}}" placeholder='{{localize "AGONE.NomPersonnage"}}' />
+        <input aria-label="{{localize 'AGONE.NomPersonnage'}}" name="name" type="text" value="{{actor.name}}" placeholder='{{localize "AGONE.NomPersonnage"}}' />
       </h1>
       <div class="header-row secondary-stats">
         <div class="stat-box">
           <label>{{localize "AGONE.PdV"}}</label>
-          <input type="number" name="system.pdv.valeur" value="{{system.pdv.valeur}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.PdV'}} ({{localize 'AGONE.A11y.Actuel'}})" type="number" name="system.pdv.valeur" value="{{system.pdv.valeur}}" class="stat-num" />
           <span>/</span>
-          <input type="number" name="system.pdv.max" value="{{system.pdv.max}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.PdV'}} ({{localize 'AGONE.A11y.Maximum'}})" type="number" name="system.pdv.max" value="{{system.pdv.max}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.PH"}}</label>
-          <input type="number" name="system.ph.valeur" value="{{system.ph.valeur}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.PH'}}" type="number" name="system.ph.valeur" value="{{system.ph.valeur}}" class="stat-num" />
           <span>/</span>
           <span class="derived">{{system.ph.max}}</span>
         </div>
@@ -30,17 +30,17 @@
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.MV"}}</label>
-          <input type="number" name="system.mv" value="{{system.mv}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.MV'}}" type="number" name="system.mv" value="{{system.mv}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.VitesseVol"}}</label>
-          <input type="number" name="system.mvVol" value="{{system.mvVol}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.VitesseVol'}}" type="number" name="system.mvVol" value="{{system.mvVol}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.Exp"}}</label>
-          <input type="number" name="system.experience.courante" value="{{system.experience.courante}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.Exp'}} ({{localize 'AGONE.A11y.Courante'}})" type="number" name="system.experience.courante" value="{{system.experience.courante}}" class="stat-num" />
           <span>/</span>
-          <input type="number" name="system.experience.totale" value="{{system.experience.totale}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.Exp'}} ({{localize 'AGONE.A11y.Totale'}})" type="number" name="system.experience.totale" value="{{system.experience.totale}}" class="stat-num" />
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
     <a class="item{{#unless tabsVisible.identite}} tab-hidden{{/unless}}" data-tab="identite">{{localize "AGONE.Identite"}}</a>
     <a class="item{{#unless tabsVisible.notes}} tab-hidden{{/unless}}" data-tab="notes">{{localize "AGONE.Notes"}}</a>
     <a class="item{{#unless tabsVisible.companions}} tab-hidden{{/unless}}" data-tab="companions">{{localize "AGONE.Companions"}}</a>
-    <a class="item" data-tab="parametres" data-tooltip="{{localize 'AGONE.Parametres'}}" aria-label="{{localize 'AGONE.Parametres'}}"><i class="fas fa-gear"></i></a>
+    <a class="item" data-tab="parametres" data-tooltip="{{localize 'AGONE.Parametres'}}" aria-label="{{localize 'AGONE.Parametres'}}"><i class="fas fa-gear" aria-hidden="true"></i></a>
   </nav>
 
   <section class="sheet-body">

@@ -8,7 +8,7 @@
       {{#if isGM}}
       <button type="button" class="btn-icon" data-action="openDomainesConfig"
               data-tooltip='{{localize "AGONE.DomainesArts.TitreConfig"}}' aria-label='{{localize "AGONE.DomainesArts.TitreConfig"}}'>
-        <i class="fas fa-cog"></i>
+        <i class="fas fa-cog" aria-hidden="true"></i>
       </button>
       {{/if}}
     </div>
@@ -50,29 +50,29 @@
               <button type="button" class="levelup-btn" data-action="levelUp"
                       data-type="competence" data-item-id="{{d.comp.id}}" data-cout="{{d.comp.xpCout}}" data-crea-cout="{{d.comp.creaCout}}"
                       data-tooltip='{{localize "AGONE.Ui.MonterArtsMagiques" cout=d.comp.coutAffiche}}'>
-                <i class="fas fa-arrow-up"></i> {{localize "AGONE.Ui.ArtsCout" cout=d.comp.coutAffiche}}
+                <i class="fas fa-arrow-up" aria-hidden="true"></i> {{localize "AGONE.Ui.ArtsCout" cout=d.comp.coutAffiche}}
               </button>
               <button type="button" class="leveldown-btn" data-action="levelDown"
                       data-type="competence" data-item-id="{{d.comp.id}}"
                       data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                       {{#unless d.comp.system.score}}disabled{{/unless}}>
-                <i class="fas fa-arrow-down"></i> {{d.comp.coutAfficheDown}}
+                <i class="fas fa-arrow-down" aria-hidden="true"></i> {{d.comp.coutAfficheDown}}
               </button>
               {{#if d.compLiee}}
               <button type="button" class="levelup-btn levelup-btn-liee" data-action="levelUp"
                       data-type="competence" data-item-id="{{d.compLiee.id}}" data-cout="{{d.compLiee.xpCout}}" data-crea-cout="{{d.compLiee.creaCout}}"
                       data-tooltip='{{localize "AGONE.MonterNiveau"}} {{d.nomCompLiee}} ({{d.compLiee.coutAffiche}})'>
-                <i class="fas fa-arrow-up"></i> {{d.nomCompLiee}} ({{d.compLiee.coutAffiche}})
+                <i class="fas fa-arrow-up" aria-hidden="true"></i> {{d.nomCompLiee}} ({{d.compLiee.coutAffiche}})
               </button>
               <button type="button" class="leveldown-btn" data-action="levelDown"
                       data-type="competence" data-item-id="{{d.compLiee.id}}"
                       data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                       {{#unless d.compLiee.system.score}}disabled{{/unless}}>
-                <i class="fas fa-arrow-down"></i> {{d.compLiee.coutAfficheDown}}
+                <i class="fas fa-arrow-down" aria-hidden="true"></i> {{d.compLiee.coutAfficheDown}}
               </button>
               {{else}}
               <span class="arts-comp-liee-manquante arts-levelup-absent" data-tooltip='{{localize "AGONE.Ui.NonPossedeeNom" nom=d.nomCompLiee}}'>
-                <i class="fas fa-arrow-up"></i> {{d.nomCompLiee}} —
+                <i class="fas fa-arrow-up" aria-hidden="true"></i> {{d.nomCompLiee}} —
               </span>
               {{/if}}
             </div>
@@ -82,7 +82,7 @@
           <td class="col-apt">
             {{#if d.comp}}
             <span class="arts-apt-val">{{d.potentiel}}</span>
-            {{#if d.specialite}}<span class="arts-spe-hint"><i class="fas fa-star"></i> {{d.specialite}}</span>{{/if}}
+            {{#if d.specialite}}<span class="arts-spe-hint"><i class="fas fa-star" aria-hidden="true"></i> {{d.specialite}}</span>{{/if}}
             <button type="button" class="roll-btn-small" data-action="rollArtDomaine"
                     data-domaine="{{d.domaine}}" data-apt="{{d.potentiel}}" data-specialite="{{d.specialite}}"
                     data-art="{{d.artVal}}" data-base-abbr="{{d.baseAbbr}}" data-score-arts="{{d.scoreArtsMag}}"
@@ -92,14 +92,14 @@
                     data-comp-label="{{d.compLabel}}"
                     data-tooltip='{{localize "AGONE.JeterAptitudeMagie"}} &mdash; {{d.domaine}}'
                     aria-label='{{localize "AGONE.JeterAptitudeMagie"}} — {{d.domaine}}'>
-              <i class="fas fa-dice-d10"></i>
+              <i class="fas fa-dice-d10" aria-hidden="true"></i>
             </button>
             {{else}}&mdash;{{/if}}
           </td>
           <td class="col-apt">
             {{#if d.comp}}
             <span class="arts-apt-val">{{d.impro}}</span>
-            {{#if d.specialite}}<span class="arts-spe-hint"><i class="fas fa-star"></i> {{d.specialite}}</span>{{/if}}
+            {{#if d.specialite}}<span class="arts-spe-hint"><i class="fas fa-star" aria-hidden="true"></i> {{d.specialite}}</span>{{/if}}
             <button type="button" class="roll-btn-small" data-action="rollImpArtDomaine"
                     data-domaine="{{d.domaine}}" data-apt="{{d.impro}}" data-specialite="{{d.specialite}}"
                     data-cre="{{d.creVal}}" data-score-arts="{{d.scoreArtsMag}}"
@@ -108,12 +108,12 @@
                     data-comp-label="{{d.compLabel}}"
                     data-tooltip='{{localize "AGONE.JeterImprovisation"}} &mdash; {{d.domaine}}'
                     aria-label='{{localize "AGONE.JeterImprovisation"}} — {{d.domaine}}'>
-              <i class="fas fa-dice-d10"></i>
+              <i class="fas fa-dice-d10" aria-hidden="true"></i>
             </button>
             {{else}}&mdash;{{/if}}
           </td>
           <td>
-            {{#if d.comp}}<a class="item-edit" data-item-id="{{d.comp.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit"></i></a>{{/if}}
+            {{#if d.comp}}<a class="item-edit" data-item-id="{{d.comp.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit" aria-hidden="true"></i></a>{{/if}}
           </td>
         </tr>
         {{/each}}
@@ -128,14 +128,14 @@
     <div class="section-header">
       <h3>{{localize "AGONE.Sorts"}}</h3>
       <button type="button" class="compendium-browse btn-icon" data-pack="agone.sorts" data-tooltip='{{localize "AGONE.ParcourirSorts"}}' aria-label='{{localize "AGONE.ParcourirSorts"}}'>
-        <i class="fas fa-search"></i>
+        <i class="fas fa-search" aria-hidden="true"></i>
       </button>
       <button type="button" class="item-create" data-type="sort" data-tooltip='{{localize "AGONE.AjouterSort"}}' aria-label='{{localize "AGONE.AjouterSort"}}'>
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" aria-hidden="true"></i>
       </button>
       <button type="button" class="btn-icon tri-toggle-btn" data-action="triSortsToggle"
               data-tooltip='{{#if triSortsEstType}}{{localize "AGONE.TrierParSeuil"}}{{else}}{{localize "AGONE.TrierParType"}}{{/if}}'>
-        <i class="fas fa-sort"></i> {{#if triSortsEstType}}{{localize "AGONE.Type"}}{{else}}{{localize "AGONE.Seuil"}}{{/if}}
+        <i class="fas fa-sort" aria-hidden="true"></i> {{#if triSortsEstType}}{{localize "AGONE.Type"}}{{else}}{{localize "AGONE.Seuil"}}{{/if}}
       </button>
     </div>
 
@@ -166,7 +166,7 @@
           </div>
         </div>
         <div class="portees-ref-section">
-          <div class="portees-ref-title"><i class="fas fa-dice-d10"></i> {{localize "AGONE.Ui.MargeQualite"}}</div>
+          <div class="portees-ref-title"><i class="fas fa-dice-d10" aria-hidden="true"></i> {{localize "AGONE.Ui.MargeQualite"}}</div>
           <div class="portee-ref-row">
             <span class="portee-ref-label mq-label">{{localize "AGONE.Ui.MqZero"}}</span>
             <span class="portee-ref-desc">{{localize "AGONE.Ui.MqAucune"}}</span>
@@ -198,8 +198,8 @@
     <!-- Mini-filtre sorts -->
     <div class="sorts-mini-filter">
       <div class="smf-search-wrap">
-        <i class="fas fa-search"></i>
-        <input type="text" class="smf-search" placeholder='{{localize "AGONE.MagieFiltrerSorts"}}'>
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="text" aria-label="{{localize 'AGONE.MagieFiltrerSorts'}}" class="smf-search" placeholder='{{localize "AGONE.MagieFiltrerSorts"}}'>
       </div>
       {{#if sortTypes.length}}
       <div class="smf-checks">
@@ -224,7 +224,7 @@
           {{#each group.sorts as |sort|}}
           <div class="sort-card item-row" data-item-id="{{sort.id}}" draggable="true">
             <div class="sort-card-top">
-              {{#if sort.system.description}}<button type="button" class="desc-bascule" data-desc="{{sort.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{/if}}
+              {{#if sort.system.description}}<button type="button" class="desc-bascule" data-desc="{{sort.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>{{/if}}
               <button type="button" class="roll-btn sort-card-name item-name" data-action="rollSort"
                       data-item-id="{{sort.id}}">{{sort.name}}</button>
             </div>
@@ -242,9 +242,9 @@
             <div class="item-desc-content desc-pliable" data-desc-de="{{sort.id}}" hidden>{{{lookup @root.descriptionsHTML sort.id}}}</div>
             {{/if}}
             <div class="sort-card-actions">
-              <a class="item-edit" data-item-id="{{sort.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit"></i></a>
-              <a class="item-delete" data-item-id="{{sort.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash"></i></a>
-              <span class="sort-card-drag-handle" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical"></i></span>
+              <a class="item-edit" data-item-id="{{sort.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit" aria-hidden="true"></i></a>
+              <a class="item-delete" data-item-id="{{sort.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash" aria-hidden="true"></i></a>
+              <span class="sort-card-drag-handle" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical" aria-hidden="true"></i></span>
             </div>
           </div>
           {{/each}}
@@ -263,7 +263,7 @@
     <div class="section-header">
       <h3>{{localize "AGONE.Danseurs"}}</h3>
       <button type="button" class="item-create" data-type="danseur" data-tooltip='{{localize "AGONE.NouveauDanseur"}}' aria-label='{{localize "AGONE.NouveauDanseur"}}'>
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" aria-hidden="true"></i>
       </button>
     </div>
     {{#if danseurs.length}}
@@ -272,52 +272,52 @@
       <!-- HEADER : nom + stats + actions -->
       <div class="danseur-header">
         <div class="danseur-info">
-          <input class="danseur-nom inline-edit" type="text" data-item-id="{{d.id}}" data-field="name" value="{{d.name}}" placeholder='{{localize "AGONE.NomDanseur"}}'>
+          <input class="danseur-nom inline-edit" type="text" data-item-id="{{d.id}}" data-field="name" value="{{d.name}}" placeholder='{{localize "AGONE.NomDanseur"}}' aria-label='{{localize "AGONE.NomDanseur"}}'>
           {{#if d.system.modeCreation}}
           <span class="danseur-pts-badge {{#if (lt d.ptsRestants 0)}}pts-deficit{{/if}}">
             {{d.ptsDepense}} /
             <input class="danseur-inline-num danseur-pts-max-input" type="number"
                    data-item-id="{{d.id}}" data-field="ptsCreationMax"
-                   value="{{d.ptsBudget}}" min="4" data-tooltip='{{localize "AGONE.DanseurPtsCreationMax"}}'>
+                   value="{{d.ptsBudget}}" min="4" data-tooltip='{{localize "AGONE.DanseurPtsCreationMax"}}' aria-label="{{d.name}} – {{localize 'AGONE.DanseurPtsCreationMax'}}">
             {{localize "AGONE.Ui.PtsRestants"}} <strong>{{d.ptsRestants}}</strong>
           </span>
           {{else}}
           <div class="danseur-jauge danseur-jauge-mem {{#if d.isFull}}jauge-alerte{{/if}}" data-tooltip='{{localize "AGONE.Ui.MemoireTitre"}}'>
-            <i class="fas fa-brain danseur-jauge-icon"></i>
+            <i class="fas fa-brain danseur-jauge-icon" aria-hidden="true"></i>
             <span class="danseur-jauge-track"><span class="danseur-jauge-fill" style="width: {{d.memoirePct}}%"></span></span>
             <span class="danseur-jauge-txt">{{localize "AGONE.Ui.MemAbr" utilise=d.memoireUtilisee capacite=d.capaciteSeuil}}</span>
           </div>
           <div class="danseur-jauge danseur-jauge-end {{#if d.enduranceVide}}jauge-alerte{{/if}}" data-tooltip='{{localize "AGONE.Endurance"}}'>
             <button type="button" class="danseur-jauge-btn" data-action="danseurEndurance" data-delta="-1" data-item-id="{{d.id}}" aria-label='{{localize "AGONE.Ui.EnduranceMoins"}}'>&minus;</button>
             <span class="danseur-jauge-track"><span class="danseur-jauge-fill" style="width: {{d.endurancePct}}%"></span></span>
-            <input class="danseur-inline-num" type="number" data-item-id="{{d.id}}" data-field="enduranceActuelle" value="{{d.system.enduranceActuelle}}" min="0" max="{{d.system.enduranceMax}}">
+            <input class="danseur-inline-num" type="number" data-item-id="{{d.id}}" data-field="enduranceActuelle" value="{{d.system.enduranceActuelle}}" min="0" max="{{d.system.enduranceMax}}" aria-label="{{d.name}} – {{localize 'AGONE.Endurance'}} ({{localize 'AGONE.A11y.Actuel'}})">
             <span class="danseur-jauge-txt">/{{d.system.enduranceMax}}</span>
             <button type="button" class="danseur-jauge-btn" data-action="danseurEndurance" data-delta="1" data-item-id="{{d.id}}" aria-label='{{localize "AGONE.Ui.EndurancePlus"}}'>+</button>
-            <button type="button" class="danseur-jauge-recuperer btn-icon" data-action="danseurRecupererEndurance" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.Ui.RecupererEndurance"}}' aria-label='{{localize "AGONE.Ui.RecupererEndurance"}}'><i class="fas fa-rotate-left"></i></button>
+            <button type="button" class="danseur-jauge-recuperer btn-icon" data-action="danseurRecupererEndurance" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.Ui.RecupererEndurance"}}' aria-label='{{localize "AGONE.Ui.RecupererEndurance"}}'><i class="fas fa-rotate-left" aria-hidden="true"></i></button>
           </div>
-          <span class="danseur-pastille" data-tooltip='{{localize "AGONE.Ui.BonusEmpriseDanseur"}}'><i class="fas fa-hand-sparkles"></i> {{localize "AGONE.Ui.EmpriseBonusPastille" valeur=d.system.bonusEmprise}}</span>
-          <span class="danseur-pastille danseur-pot-emp" data-tooltip='{{localize "AGONE.Ui.PotEmpriseTitre"}}'><i class="fas fa-hand-sparkles"></i> {{localize "AGONE.Ui.PotEmprisePastille" valeur=d.potentielEmprise}}</span>
-          <span class="danseur-pastille danseur-pot-impro" data-tooltip='{{localize "AGONE.Ui.PotImproTitre"}}'><i class="fas fa-lightbulb"></i> {{localize "AGONE.Ui.PotImproPastille" valeur=d.potentielImpro}}</span>
-          <span class="danseur-pastille" data-tooltip='{{localize "AGONE.Empathie"}}'><i class="fas fa-heart"></i> {{localize "AGONE.Ui.EmpathiePastille" valeur=d.system.empathie}}</span>
+          <span class="danseur-pastille" data-tooltip='{{localize "AGONE.Ui.BonusEmpriseDanseur"}}'><i class="fas fa-hand-sparkles" aria-hidden="true"></i> {{localize "AGONE.Ui.EmpriseBonusPastille" valeur=d.system.bonusEmprise}}</span>
+          <span class="danseur-pastille danseur-pot-emp" data-tooltip='{{localize "AGONE.Ui.PotEmpriseTitre"}}'><i class="fas fa-hand-sparkles" aria-hidden="true"></i> {{localize "AGONE.Ui.PotEmprisePastille" valeur=d.potentielEmprise}}</span>
+          <span class="danseur-pastille danseur-pot-impro" data-tooltip='{{localize "AGONE.Ui.PotImproTitre"}}'><i class="fas fa-lightbulb" aria-hidden="true"></i> {{localize "AGONE.Ui.PotImproPastille" valeur=d.potentielImpro}}</span>
+          <span class="danseur-pastille" data-tooltip='{{localize "AGONE.Empathie"}}'><i class="fas fa-heart" aria-hidden="true"></i> {{localize "AGONE.Ui.EmpathiePastille" valeur=d.system.empathie}}</span>
           {{/if}}
         </div>
         <div class="danseur-actions">
           {{#unless d.system.modeCreation}}
           <button type="button" class="danseur-roll-btn" data-action="rollEmprise" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.JeterEmprise"}}'>
-            <i class="fas fa-dice-d10"></i> {{localize "AGONE.Emprise"}}
+            <i class="fas fa-dice-d10" aria-hidden="true"></i> {{localize "AGONE.Emprise"}}
           </button>
           <button type="button" class="danseur-roll-btn" data-action="rollImprovisation" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.JeterImprovisation"}}'>
-            <i class="fas fa-dice-d10"></i> {{localize "AGONE.Impro"}}
+            <i class="fas fa-dice-d10" aria-hidden="true"></i> {{localize "AGONE.Impro"}}
           </button>
           <button type="button" class="danseur-recrea-btn btn-icon" data-action="reactiverCreationDanseur" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.DanseurReactiverCrea"}}' aria-label='{{localize "AGONE.DanseurReactiverCrea"}}'>
-            <i class="fas fa-table"></i>
+            <i class="fas fa-table" aria-hidden="true"></i>
           </button>
           {{else}}
           <button type="button" class="danseur-valider-btn" data-action="validerCreationDanseur" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.DanseurValiderCrea"}}'>
-            <i class="fas fa-check"></i> {{localize "AGONE.Valider"}}
+            <i class="fas fa-check" aria-hidden="true"></i> {{localize "AGONE.Valider"}}
           </button>
           {{/unless}}
-          <a class="item-delete" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash"></i></a>
+          <a class="item-delete" data-item-id="{{d.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -338,7 +338,7 @@
                   data-item-id="{{d.id}}" data-stat="{{cn.nivField}}"
                   data-stat-key="{{cn.stat}}" data-label="{{cn.label}}" data-prefix="{{cn.prefix}}"
                   data-tooltip='{{localize "AGONE.Ui.Jet3d10Pour" stat=cn.label}}'
-                  aria-label='{{localize "AGONE.Ui.Jet3d10Pour" stat=cn.label}}'><i class="fas fa-dice"></i></button>
+                  aria-label='{{localize "AGONE.Ui.Jet3d10Pour" stat=cn.label}}'><i class="fas fa-dice" aria-hidden="true"></i></button>
           <span class="danseur-crea-arrow">&#8594;</span>
           <span class="danseur-crea-val">{{cn.prefix}}{{cn.val}}</span>
           {{#if cn.nextVal}}<span class="danseur-next-val">({{localize "AGONE.Ui.NivAbr"}}{{cn.nextNiv}} &#8594; {{cn.prefix}}{{cn.nextVal}})</span>{{/if}}
@@ -354,7 +354,7 @@
         {{#each d.levelUpStats as |lu|}}
         <div class="danseur-levelup-row">
           <span class="danseur-levelup-label">{{lu.label}} <em class="danseur-niv-badge">{{localize "AGONE.Ui.NivAbr"}}{{lu.niv}}</em></span>
-          <input type="number" class="danseur-inline-num danseur-exp-stat-input" min="0"
+          <input type="number" class="danseur-inline-num danseur-exp-stat-input" min="0" aria-label="{{lu.label}} – {{localize 'AGONE.Exp'}}"
                  data-item-id="{{../id}}" data-field="{{lu.expField}}"
                  value="{{lu.localExp}}"
                  data-tooltip='{{localize "AGONE.Ui.XPReservePour" stat=lu.label}}'>
@@ -363,14 +363,14 @@
                   data-cout-down="{{lu.coutDown}}" data-label="{{lu.label}}"
                   {{#unless lu.canDown}}disabled{{/unless}}
                   data-tooltip='{{localize "AGONE.Ui.RetrograderStat" stat=lu.label cout=lu.coutDown}}'>
-            <i class="fas fa-arrow-down"></i> {{lu.coutDown}} XP
+            <i class="fas fa-arrow-down" aria-hidden="true"></i> {{lu.coutDown}} XP
           </button>
           <button type="button" class="levelup-btn" data-action="levelUpDanseur"
                   data-item-id="{{../id}}" data-stat="{{lu.nivField}}" data-exp-field="{{lu.expField}}"
                   data-cout="{{lu.cout}}" data-label="{{lu.label}}"
                   {{#unless lu.canUp}}disabled{{/unless}}
                   data-tooltip='{{localize "AGONE.Ui.MonterStat" stat=lu.label cout=lu.cout}}'>
-            <i class="fas fa-arrow-up"></i> {{lu.cout}} XP
+            <i class="fas fa-arrow-up" aria-hidden="true"></i> {{lu.cout}} XP
           </button>
         </div>
         {{/each}}
@@ -388,7 +388,7 @@
                     data-sort-id="{{s.id}}" data-danseur-id="{{d.id}}"
                     {{#if ../enduranceVide}}disabled{{/if}}
                     data-tooltip='{{#if ../enduranceVide}}{{localize "AGONE.Ui.EnduranceEpuisee"}}{{else}}{{localize "AGONE.Ui.LancerSortDanseur" sort=s.name actuelle=../system.enduranceActuelle max=../system.enduranceMax}}{{/if}}'>{{s.name}}</button>
-            <button type="button" class="slot-remove" data-sort-id="{{s.id}}" data-tooltip='{{localize "AGONE.Retirer"}}' aria-label='{{localize "AGONE.Retirer"}}'><i class="fas fa-xmark"></i></button>
+            <button type="button" class="slot-remove" data-sort-id="{{s.id}}" data-tooltip='{{localize "AGONE.Retirer"}}' aria-label='{{localize "AGONE.Retirer"}}'><i class="fas fa-xmark" aria-hidden="true"></i></button>
           </div>
           <div class="slot-meta">
             {{#if s.portee}}<span>{{localize "AGONE.Portee"}} : {{s.portee}}</span>{{/if}}
@@ -404,11 +404,11 @@
         </div>
         {{/each}}
         {{#unless d.isFull}}
-        <div class="danseur-drop-hint"><i class="fas fa-arrow-down"></i> {{localize "AGONE.Ui.GlisserSortIci" utilise=d.memoireUtilisee capacite=d.capaciteSeuil}}</div>
+        <div class="danseur-drop-hint"><i class="fas fa-arrow-down" aria-hidden="true"></i> {{localize "AGONE.Ui.GlisserSortIci" utilise=d.memoireUtilisee capacite=d.capaciteSeuil}}</div>
         {{/unless}}
       </div>
       {{#if d.sortsMemorisables.length}}
-      <select class="danseur-memoriser" data-danseur-id="{{d.id}}">
+      <select class="danseur-memoriser" data-danseur-id="{{d.id}}" aria-label="{{d.name}} – {{localize 'AGONE.Ui.MemoriserSortPlaceholder'}}">
         <option value="">{{localize "AGONE.Ui.MemoriserSortPlaceholder"}}</option>
         {{#each d.sortsMemorisables as |sm|}}
         <option value="{{sm.id}}">{{sm.label}}</option>
@@ -429,11 +429,11 @@
     <div class="section-header">
       <h3>{{localize "AGONE.PouvoirsFlamme"}}</h3>
       <button type="button" class="compendium-browse btn-icon" data-pack="agone.pouvoirs" data-tooltip='{{localize "AGONE.ParcourirPouvoirs"}}' aria-label='{{localize "AGONE.ParcourirPouvoirs"}}'>
-        <i class="fas fa-search"></i>
+        <i class="fas fa-search" aria-hidden="true"></i>
       </button>
       <button type="button" class="item-create" data-type="pouvoir"
               data-tooltip='{{localize "AGONE.AjouterPouvoir"}}' aria-label='{{localize "AGONE.AjouterPouvoir"}}'>
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" aria-hidden="true"></i>
       </button>
     </div>
 
@@ -441,12 +441,12 @@
     <ul class="pouvoirs-list">
       {{#each pouvoirs as |pouvoir|}}
       <li class="pouvoir-row item-row" data-item-id="{{pouvoir.id}}">
-        {{#if pouvoir.system.description}}<button type="button" class="desc-bascule" data-desc="{{pouvoir.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
+        {{#if pouvoir.system.description}}<button type="button" class="desc-bascule" data-desc="{{pouvoir.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
         <span class="pouvoir-categorie tag-{{pouvoir.system.categorie}}">{{pouvoir.system.categorie}}</span>
         <button type="button" class="pouvoir-name-btn btn-text" data-action="chatPouvoir" data-item-id="{{pouvoir.id}}" data-tooltip='{{localize "AGONE.EnvoyerChat"}}'>{{pouvoir.name}}</button>
         <div class="row-actions">
-          <a class="item-edit" data-item-id="{{pouvoir.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit"></i></a>
-          <a class="item-delete" data-item-id="{{pouvoir.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash"></i></a>
+          <a class="item-edit" data-item-id="{{pouvoir.id}}" data-tooltip='{{localize "AGONE.Editer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Editer"}}'><i class="fas fa-edit" aria-hidden="true"></i></a>
+          <a class="item-delete" data-item-id="{{pouvoir.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash" aria-hidden="true"></i></a>
         </div>
       </li>
       {{#if pouvoir.system.description}}

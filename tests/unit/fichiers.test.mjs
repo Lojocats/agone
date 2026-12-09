@@ -401,7 +401,7 @@ describe("CSS", () => {
     const css = lire("css/header.css");
     const bloc = css.match(/\.agone \.sheet-tabs \.item\.active\s*\{([^}]*)\}/)?.[1];
     assert.ok(bloc, "règle .sheet-tabs .item.active introuvable dans header.css");
-    assert.match(bloc, /color:\s*var\(--agone-gold\)/, "le texte de l'onglet actif doit rester doré");
+    assert.match(bloc, /color:\s*var\(--agone-gold-light\)/, "le texte de l'onglet actif doit rester doré clair (contraste ≈ 6:1 sur la barre brune)");
     assert.doesNotMatch(bloc, /^\s*color:\s*var\(--agone-accent/m, "le texte de l'onglet actif ne doit pas utiliser --agone-accent");
     assert.match(bloc, /border-bottom-color:\s*var\(--agone-accent/, "le filet actif porte l'accent");
   });

@@ -22,39 +22,39 @@
             {{#if system.peuple}}
               <span class="peuple-name">{{system.peuple}}</span>
               <button type="button" class="btn-icon peuple-clear" data-tooltip='{{localize "AGONE.RetirerPeuple"}}' aria-label='{{localize "AGONE.RetirerPeuple"}}'>
-                <i class="fas fa-times"></i>
+                <i class="fas fa-times" aria-hidden="true"></i>
               </button>
             {{else}}
               <span class="peuple-placeholder">
-                <i class="fas fa-dragon"></i> {{localize "AGONE.GlisserPeuple"}}
+                <i class="fas fa-dragon" aria-hidden="true"></i> {{localize "AGONE.GlisserPeuple"}}
               </span>
             {{/if}}
           </div>
           <button type="button" class="btn-icon compendium-browse" data-pack="agone.peuples"
                   data-tooltip='{{localize "AGONE.ParcourirPeuples"}}' aria-label='{{localize "AGONE.ParcourirPeuples"}}'>
-            <i class="fas fa-search"></i>
+            <i class="fas fa-search" aria-hidden="true"></i>
           </button>
         </div>
 
         <div class="identite-row">
           <label>{{localize "AGONE.Origine"}}</label>
-          <input type="text" name="system.origine" value="{{system.origine}}" />
+          <input aria-label="{{localize 'AGONE.Origine'}}" type="text" name="system.origine" value="{{system.origine}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Occupation"}}</label>
-          <input type="text" name="system.occupation" value="{{system.occupation}}" />
+          <input aria-label="{{localize 'AGONE.Occupation'}}" type="text" name="system.occupation" value="{{system.occupation}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Sexe"}}</label>
-          <input type="text" name="system.sexe" value="{{system.sexe}}" />
+          <input aria-label="{{localize 'AGONE.Sexe'}}" type="text" name="system.sexe" value="{{system.sexe}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Age"}}</label>
-          <input type="text" name="system.age" value="{{system.age}}" />
+          <input aria-label="{{localize 'AGONE.Age'}}" type="text" name="system.age" value="{{system.age}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Parrain"}}</label>
-          <input type="text" name="system.parrain" value="{{system.parrain}}" />
+          <input aria-label="{{localize 'AGONE.Parrain'}}" type="text" name="system.parrain" value="{{system.parrain}}" />
         </div>
 
       </div>
@@ -67,27 +67,27 @@
 
         <div class="identite-row">
           <label>{{localize "AGONE.Taille"}}</label>
-          <input type="text" name="system.taille" value="{{system.taille}}" />
+          <input aria-label="{{localize 'AGONE.Taille'}}" type="text" name="system.taille" value="{{system.taille}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.TAI"}}</label>
-          <input type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.TAI'}}" type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Masse"}}</label>
-          <input type="text" name="system.masse" value="{{system.masse}}" />
+          <input aria-label="{{localize 'AGONE.Masse'}}" type="text" name="system.masse" value="{{system.masse}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Cheveux"}}</label>
-          <input type="text" name="system.cheveux" value="{{system.cheveux}}" />
+          <input aria-label="{{localize 'AGONE.Cheveux'}}" type="text" name="system.cheveux" value="{{system.cheveux}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Yeux"}}</label>
-          <input type="text" name="system.yeux" value="{{system.yeux}}" />
+          <input aria-label="{{localize 'AGONE.Yeux'}}" type="text" name="system.yeux" value="{{system.yeux}}" />
         </div>
         <div class="identite-row">
           <label>{{localize "AGONE.Signes"}}</label>
-          <input type="text" name="system.signes" value="{{system.signes}}" />
+          <input aria-label="{{localize 'AGONE.Signes'}}" type="text" name="system.signes" value="{{system.signes}}" />
         </div>
 
       </div>
@@ -101,15 +101,15 @@
     <div class="identite-card-body identite-card-body-culture">
       <div class="identite-row">
         <label>{{localize "AGONE.Langues"}}</label>
-        <input type="text" name="system.langues" value="{{system.langues}}" />
+        <input aria-label="{{localize 'AGONE.Langues'}}" type="text" name="system.langues" value="{{system.langues}}" />
       </div>
       <div class="identite-row">
         <label>{{localize "AGONE.Dieu"}}</label>
-        <input type="text" name="system.dieu" value="{{system.dieu}}" />
+        <input aria-label="{{localize 'AGONE.Dieu'}}" type="text" name="system.dieu" value="{{system.dieu}}" />
       </div>
       <div class="identite-row">
         <label>{{localize "AGONE.SaisonPerso"}}</label>
-        <select name="system.saisonPerso">
+        <select aria-label="{{localize 'AGONE.SaisonPerso'}}" name="system.saisonPerso">
           {{#each saisons as |s|}}
           <option value="{{s.value}}" {{#if (eq s.value ../system.saisonPerso)}}selected{{/if}}>{{s.label}}</option>
           {{/each}}

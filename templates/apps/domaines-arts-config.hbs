@@ -42,19 +42,19 @@
         <tr class="dac-row-custom">
           <td class="dac-nom">{{d.nom}}</td>
           <td>
-            <input type="text" class="dac-comp-input" value="{{d.compLiee}}"
+            <input aria-label='{{localize "AGONE.DomainesArts.CompLiee"}}' type="text" class="dac-comp-input" value="{{d.compLiee}}"
                    placeholder='{{localize "AGONE.DomainesArts.CompLieePlaceholder"}}'
                    data-action="editCompLiee" data-idx="{{idx}}" />
           </td>
           <td>
-            <select class="dac-comp-input" data-action="editAttribut" data-idx="{{idx}}">
+            <select aria-label='{{localize "AGONE.DomainesArts.Attribut"}}' class="dac-comp-input" data-action="editAttribut" data-idx="{{idx}}">
               {{#each ../attributOptions as |opt|}}
               <option value="{{opt.key}}" {{#if (eq opt.key d.attribut)}}selected{{/if}}>{{opt.label}}</option>
               {{/each}}
             </select>
           </td>
           <td>
-            <input type="text" class="dac-comp-input" value="{{d.competence}}" list="dac-competence-noms"
+            <input aria-label='{{localize "AGONE.DomainesArts.Competence"}}' type="text" class="dac-comp-input" value="{{d.competence}}" list="dac-competence-noms"
                    placeholder='{{localize "AGONE.DomainesArts.CompetencePlaceholder"}}'
                    data-action="editCompetence" data-idx="{{idx}}" />
           </td>
@@ -62,7 +62,7 @@
           <td>
             <button type="button" class="dac-btn-remove" data-action="removeDomaine" data-idx="{{idx}}"
                     data-tooltip='{{localize "AGONE.DomainesArts.Supprimer"}}' aria-label='{{localize "AGONE.DomainesArts.Supprimer"}}'>
-              <i class="fas fa-trash"></i>
+              <i aria-hidden="true" class="fas fa-trash"></i>
             </button>
           </td>
         </tr>
@@ -80,15 +80,15 @@
     <div class="dac-add-form">
       <div class="form-group">
         <label>{{localize "AGONE.DomainesArts.Domaine"}}</label>
-        <input type="text" class="dac-new-nom" placeholder='{{localize "AGONE.DomainesArts.NomPlaceholder"}}' />
+        <input aria-label='{{localize "AGONE.DomainesArts.Domaine"}}' type="text" class="dac-new-nom" placeholder='{{localize "AGONE.DomainesArts.NomPlaceholder"}}' />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.DomainesArts.CompLiee"}}</label>
-        <input type="text" class="dac-new-comp" placeholder='{{localize "AGONE.DomainesArts.CompLieePlaceholder"}}' />
+        <input aria-label='{{localize "AGONE.DomainesArts.CompLiee"}}' type="text" class="dac-new-comp" placeholder='{{localize "AGONE.DomainesArts.CompLieePlaceholder"}}' />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.DomainesArts.Attribut"}}</label>
-        <select class="dac-new-attribut">
+        <select aria-label='{{localize "AGONE.DomainesArts.Attribut"}}' class="dac-new-attribut">
           {{#each attributOptions as |opt|}}
           <option value="{{opt.key}}">{{opt.label}}</option>
           {{/each}}
@@ -96,15 +96,15 @@
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.DomainesArts.Competence"}}</label>
-        <input type="text" class="dac-new-competence" list="dac-competence-noms"
+        <input aria-label='{{localize "AGONE.DomainesArts.Competence"}}' type="text" class="dac-new-competence" list="dac-competence-noms"
                placeholder='{{localize "AGONE.DomainesArts.CompetencePlaceholder"}}' />
       </div>
       <div class="dac-add-hint">
-        <i class="fas fa-info-circle"></i>
+        <i aria-hidden="true" class="fas fa-info-circle"></i>
         {{localize "AGONE.DomainesArts.TypeSortHint"}}
       </div>
       <button type="button" class="dac-btn-add" data-action="addDomaine">
-        <i class="fas fa-plus"></i> {{localize "AGONE.DomainesArts.Ajouter"}}
+        <i aria-hidden="true" class="fas fa-plus"></i> {{localize "AGONE.DomainesArts.Ajouter"}}
       </button>
     </div>
   </section>

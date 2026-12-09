@@ -9,11 +9,25 @@
  *                               marque `active`, sinon le premier de la barre d'onglets.
  */
 export function bindTabs(sheet, root, on, defaultTab) {
+  const onglets = () => [...root.querySelectorAll(".sheet-tabs .item[data-tab]")];
+  const visibles = () => onglets().filter(el => !el.classList.contains("tab-hidden") && el.getClientRects().length > 0);
+  // Structure ARIA : tablist / tab / tabpanel, avec tabindex itinérant (seul l'onglet actif est dans l'ordre de tabulation).
+  root.querySelectorAll(".sheet-tabs").forEach(nav => {
+    nav.setAttribute("role", "tablist");
+    if (nav.classList.contains("vertical") || nav.classList.contains("sheet-tabs-vertical")) nav.setAttribute("aria-orientation", "vertical");
+  });
+  onglets().forEach(el => el.setAttribute("role", "tab"));
+  root.querySelectorAll(".tab[data-tab]").forEach(el => el.setAttribute("role", "tabpanel"));
   // `animer` : n'ajoute l'animation d'entrée (classe .agone-entree, retirée à animationend) que sur un
   // clic utilisateur, jamais lors de la restauration de l'onglet actif à chaque rendu (autosave, etc.),
   // sous peine de clignoter en boucle.
   const activate = (tab, { animer = false } = {}) => {
-    root.querySelectorAll(".sheet-tabs .item[data-tab]").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
+    onglets().forEach(el => {
+      const actif = el.dataset.tab === tab;
+      el.classList.toggle("active", actif);
+      el.setAttribute("aria-selected", actif ? "true" : "false");
+      el.setAttribute("tabindex", actif ? "0" : "-1");
+    });
     root.querySelectorAll(".tab[data-tab]").forEach(el => {
       const estActif = el.dataset.tab === tab;
       el.classList.toggle("active", estActif);
@@ -27,11 +41,28 @@ export function bindTabs(sheet, root, on, defaultTab) {
     ?? root.querySelector(".sheet-tabs .item.active[data-tab]")?.dataset.tab
     ?? root.querySelector(".sheet-tabs .item[data-tab]")?.dataset.tab;
   if (initial) activate(initial);
-  on("click", ".sheet-tabs .item[data-tab]", (_event, target) => {
-    const tab = target.dataset.tab;
+  const choisir = (el, { focus = false } = {}) => {
+    const tab = el?.dataset.tab;
     if (!tab) return;
     sheet._currentTab = tab;
     activate(tab, { animer: true });
+    if (focus) el.focus();
+  };
+  on("click", ".sheet-tabs .item[data-tab]", (_event, target) => choisir(target));
+  on("keydown", ".sheet-tabs .item[data-tab]", (event, target) => {
+    const liste = visibles();
+    const i = liste.indexOf(target);
+    let cible;
+    switch (event.key) {
+      case "Enter": case " ": choisir(target); event.preventDefault(); return;
+      case "ArrowRight": case "ArrowDown": cible = liste[(i + 1) % liste.length]; break;
+      case "ArrowLeft": case "ArrowUp": cible = liste[(i - 1 + liste.length) % liste.length]; break;
+      case "Home": cible = liste[0]; break;
+      case "End": cible = liste.at(-1); break;
+      default: return;
+    }
+    event.preventDefault();
+    if (cible) choisir(cible, { focus: true });
   });
 }
 
@@ -184,13 +215,14 @@ export async function editerImage(_event, target) {
 const attr = (nom, valeur) => `[${nom}="${CSS.escape(valeur)}"]`;
 
 /**
- * Sélecteur stable d'un champ de saisie, pour le retrouver après un re-rendu. Foundry restaure le
+ * Sélecteur stable d'un champ de saisie (ou d'un onglet), pour le retrouver après un re-rendu. Foundry restaure le
  * focus par `id` ou `name` ; nos champs à gestionnaire dédié n'en ont pas et sont identifiés par
  * leurs attributs data-* (item, champ, index de ligne, effet, modificateur).
  * @param {HTMLElement} el
  * @returns {string|null}
  */
 export function cleFocus(el) {
+  if (el?.matches?.(".sheet-tabs .item[data-tab]")) return `.sheet-tabs .item${attr("data-tab", el.dataset.tab)}`;
   if (!el?.matches?.("input, select, textarea")) return null;
   if (el.name) return `${el.tagName.toLowerCase()}${attr("name", el.name)}`;
   if (el.id) return `#${CSS.escape(el.id)}`;

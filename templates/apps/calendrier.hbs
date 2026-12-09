@@ -5,7 +5,7 @@
     <span class="cal-saison-badge">{{saisonLabel}}</span>
     <h2 class="cal-mois-nom">{{moisData.nom}}</h2>
     <div class="cal-header-right">
-      <span class="cal-moon-badge" data-tooltip="{{moonPhase.label}}"><i class="{{moonPhase.icon}}"></i></span>
+      <span class="cal-moon-badge" role="img" aria-label="{{moonPhase.label}}" data-tooltip="{{moonPhase.label}}"><i class="{{moonPhase.icon}}" aria-hidden="true"></i></span>
       <span class="cal-an{{#if isGM}} cal-an-clickable{{/if}}"
             {{#if isGM}}data-open-year-picker="1" data-tooltip='{{localize "AGONE.Calendrier.ChangerAnnee"}}'{{/if}}>
         {{localize "AGONE.Calendrier.An"}} {{date.an}}
@@ -17,9 +17,9 @@
   <div class="cal-resume">
     <div class="cal-resume-date">{{dateLongue}}</div>
     <div class="cal-resume-infos">
-      <span class="cal-periode" data-tooltip="{{periode.label}}"><i class="fas {{periode.icone}}"></i> {{periode.label}}</span>
-      <span class="cal-heure"><i class="fas fa-clock"></i> {{timeStr}}</span>
-      <span class="cal-moon-label"><i class="{{moonPhase.icon}}"></i> {{moonPhase.label}}</span>
+      <span class="cal-periode" data-tooltip="{{periode.label}}"><i aria-hidden="true" class="fas {{periode.icone}}"></i> {{periode.label}}</span>
+      <span class="cal-heure"><i aria-hidden="true" class="fas fa-clock"></i> {{timeStr}}</span>
+      <span class="cal-moon-label"><i class="{{moonPhase.icon}}" aria-hidden="true"></i> {{moonPhase.label}}</span>
     </div>
     <div class="cal-time-track" data-tooltip="{{timeStr}}">
       <div class="cal-time-marker" style="left:{{progressionJour}}%"></div>
@@ -29,7 +29,7 @@
   <!-- Météo -->
   <div class="cal-meteo-row">
     <div class="cal-meteo-courante">
-      <span class="cal-meteo-titre"><i class="fas fa-cloud-sun-rain"></i> {{localize "AGONE.Calendrier.Meteo"}}</span>
+      <span class="cal-meteo-titre"><i aria-hidden="true" class="fas fa-cloud-sun-rain"></i> {{localize "AGONE.Calendrier.Meteo"}}</span>
       <span class="cal-meteo-icon"><i class="{{meteoIcon}}"></i></span>
       <span class="cal-meteo-label">{{meteoLabel}}</span>
     </div>
@@ -39,7 +39,7 @@
       <button type="button" class="cal-meteo-btn{{#if (eq m.id @root.meteoId)}} actif{{/if}}" data-meteo="{{m.id}}"
               data-tooltip="{{#if m.id}}{{localize m.label}}{{else}}{{localize "AGONE.Calendrier.SansMeteo"}}{{/if}}"
               aria-label="{{#if m.id}}{{localize m.label}}{{else}}{{localize "AGONE.Calendrier.SansMeteo"}}{{/if}}">
-        <i class="{{#if m.id}}{{m.icon}}{{else}}fas fa-ban{{/if}}"></i>
+        <i aria-hidden="true" class="{{#if m.id}}{{m.icon}}{{else}}fas fa-ban{{/if}}"></i>
       </button>
       {{/each}}
     </div>
@@ -51,12 +51,12 @@
   <div class="cal-nav-grid">
     <div class="cal-nav-group">
       <span class="cal-nav-titre">{{localize "AGONE.Calendrier.Date"}}</span>
-      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="-1" data-unit="an"   data-tooltip='{{localize "AGONE.Calendrier.AnneePrecedente"}}' aria-label='{{localize "AGONE.Calendrier.AnneePrecedente"}}'><i class="fas fa-angle-double-left"></i></button>
-      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="-1" data-unit="mois" data-tooltip='{{localize "AGONE.Calendrier.MoisPrecedent"}}' aria-label='{{localize "AGONE.Calendrier.MoisPrecedent"}}'><i class="fas fa-angle-left"></i></button>
+      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="-1" data-unit="an"   data-tooltip='{{localize "AGONE.Calendrier.AnneePrecedente"}}' aria-label='{{localize "AGONE.Calendrier.AnneePrecedente"}}'><i aria-hidden="true" class="fas fa-angle-double-left"></i></button>
+      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="-1" data-unit="mois" data-tooltip='{{localize "AGONE.Calendrier.MoisPrecedent"}}' aria-label='{{localize "AGONE.Calendrier.MoisPrecedent"}}'><i aria-hidden="true" class="fas fa-angle-left"></i></button>
       <button type="button" class="cal-nav-btn" data-nav="1" data-delta="-1" data-unit="jour" data-tooltip='{{localize "AGONE.Calendrier.JourPrecedent"}}'>−1 {{localize "AGONE.Calendrier.JourAbr"}}</button>
       <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="jour" data-tooltip='{{localize "AGONE.Calendrier.JourSuivant"}}'>+1 {{localize "AGONE.Calendrier.JourAbr"}}</button>
-      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="mois" data-tooltip='{{localize "AGONE.Calendrier.MoisSuivant"}}' aria-label='{{localize "AGONE.Calendrier.MoisSuivant"}}'><i class="fas fa-angle-right"></i></button>
-      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="an"   data-tooltip='{{localize "AGONE.Calendrier.AnneeSuivante"}}' aria-label='{{localize "AGONE.Calendrier.AnneeSuivante"}}'><i class="fas fa-angle-double-right"></i></button>
+      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="mois" data-tooltip='{{localize "AGONE.Calendrier.MoisSuivant"}}' aria-label='{{localize "AGONE.Calendrier.MoisSuivant"}}'><i aria-hidden="true" class="fas fa-angle-right"></i></button>
+      <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="an"   data-tooltip='{{localize "AGONE.Calendrier.AnneeSuivante"}}' aria-label='{{localize "AGONE.Calendrier.AnneeSuivante"}}'><i aria-hidden="true" class="fas fa-angle-double-right"></i></button>
     </div>
     <div class="cal-nav-group">
       <span class="cal-nav-titre">{{localize "AGONE.Calendrier.Heure"}}</span>
@@ -65,7 +65,7 @@
       <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="minute" data-tooltip='{{localize "AGONE.Calendrier.MinuteSuivante"}}'>+15m</button>
       <button type="button" class="cal-nav-btn" data-nav="1" data-delta="1"  data-unit="heure"  data-tooltip='{{localize "AGONE.Calendrier.HeureSuivante"}}'>+1h</button>
       <button type="button" class="cal-nav-btn cal-quick-btn" data-advance-hours="6"  data-tooltip='{{localize "AGONE.Calendrier.Avancer6h"}}'>+6h</button>
-      <button type="button" class="cal-nav-btn cal-quick-btn" data-advance-hours="8"  data-tooltip='{{localize "AGONE.Calendrier.AvancerNuit"}}'><i class="fas fa-bed"></i> +8h</button>
+      <button type="button" class="cal-nav-btn cal-quick-btn" data-advance-hours="8"  data-tooltip='{{localize "AGONE.Calendrier.AvancerNuit"}}'><i aria-hidden="true" class="fas fa-bed"></i> +8h</button>
       <button type="button" class="cal-nav-btn cal-quick-btn" data-advance-hours="12" data-tooltip='{{localize "AGONE.Calendrier.Avancer12h"}}'>+12h</button>
     </div>
   </div>
@@ -77,7 +77,7 @@
     <div class="cal-day{{#if j.actif}} today{{/if}}{{#if @root.isGM}} clickable{{/if}}{{#if j.hasNote}} has-note{{/if}}"
          {{#if @root.isGM}}data-jour="{{j.num}}"{{/if}}{{#if j.titre}} data-tooltip="{{j.titre}}"{{/if}}>
       <span class="cal-day-num">{{j.num}}</span>
-      {{#if j.lune}}<span class="cal-day-lune"><i class="{{j.lune}}"></i></span>{{/if}}
+      {{#if j.lune}}<span class="cal-day-lune"><i aria-hidden="true" class="{{j.lune}}"></i></span>{{/if}}
     </div>
     {{/each}}
   </div>
@@ -86,7 +86,7 @@
   {{#if isGM}}
   <div class="cal-note-area">
     <label class="cal-note-label">{{localize "AGONE.Calendrier.NoteDuJour"}} <span class="cal-note-aide">{{localize "AGONE.Calendrier.NoteAuto"}}</span></label>
-    <textarea class="cal-note-input" rows="2" placeholder='{{localize "AGONE.Calendrier.NotePlaceholder"}}'>{{noteJour}}</textarea>
+    <textarea aria-label='{{localize "AGONE.Calendrier.NoteDuJour"}}' class="cal-note-input" rows="2" placeholder='{{localize "AGONE.Calendrier.NotePlaceholder"}}'>{{noteJour}}</textarea>
   </div>
   {{#if notesMois.length}}
   <div class="cal-notes-mois">

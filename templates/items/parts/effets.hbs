@@ -4,11 +4,11 @@
 {{#each groupesEffets as |g|}}
 <div class="agone-effets{{#if g.bienfait}} agone-effets-bienfait{{/if}}{{#if g.suspendu}} effets-suspendus{{/if}}">
   <div class="section-header">
-    <h3>{{#if g.bienfait}}<i class="fas fa-star"></i> {{/if}}{{localize g.titre}}</h3>
+    <h3>{{#if g.bienfait}}<i aria-hidden="true" class="fas fa-star"></i> {{/if}}{{localize g.titre}}</h3>
     {{#if @root.editable}}
     <button type="button" class="btn-icon" data-action="effetCreer"{{#if g.bienfait}} data-bienfait="1"{{/if}}
             data-tooltip='{{localize "AGONE.Effets.Nouveau"}}' aria-label='{{localize "AGONE.Effets.Nouveau"}}'>
-      <i class="fas fa-plus"></i>
+      <i aria-hidden="true" class="fas fa-plus"></i>
     </button>
     {{/if}}
   </div>
@@ -18,21 +18,21 @@
   <div class="effet-bloc{{#if fx.disabled}} effet-inactif{{/if}}" data-effect-id="{{fx.id}}">
     <div class="effet-entete">
       <img class="effet-icone" src="{{fx.img}}" alt="" />
-      <input type="text" class="effet-nom" data-effet-champ="name" value="{{fx.name}}" {{#unless @root.editable}}disabled{{/unless}} />
+      <input type="text" aria-label='{{localize "AGONE.Nom"}}' class="effet-nom" data-effet-champ="name" value="{{fx.name}}" {{#unless @root.editable}}disabled{{/unless}} />
       <label class="effet-actif">
         <input type="checkbox" data-effet-champ="actif" {{#unless fx.disabled}}checked{{/unless}} {{#unless @root.editable}}disabled{{/unless}} />
         {{localize "AGONE.Effets.Actif"}}
       </label>
       {{#if @root.editable}}
-      <a class="btn-icon" data-action="effetEditer" data-tooltip='{{localize "AGONE.Effets.EditeurAvance"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.EditeurAvance"}}'><i class="fas fa-cog"></i></a>
-      <a class="btn-icon" data-action="effetSupprimer" data-tooltip='{{localize "AGONE.Effets.SupprimerEffet"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.SupprimerEffet"}}'><i class="fas fa-trash"></i></a>
+      <a class="btn-icon" data-action="effetEditer" data-tooltip='{{localize "AGONE.Effets.EditeurAvance"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.EditeurAvance"}}'><i aria-hidden="true" class="fas fa-cog"></i></a>
+      <a class="btn-icon" data-action="effetSupprimer" data-tooltip='{{localize "AGONE.Effets.SupprimerEffet"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.SupprimerEffet"}}'><i aria-hidden="true" class="fas fa-trash"></i></a>
       {{/if}}
     </div>
 
     {{#each fx.changes as |ch|}}
     <div class="effet-modif" data-change-index="{{ch.index}}">
       {{#if ch.connu}}
-      <select data-effet-champ="stat" {{#unless @root.editable}}disabled{{/unless}}>
+      <select aria-label='{{localize "AGONE.A11y.StatEffet"}}' data-effet-champ="stat" {{#unless @root.editable}}disabled{{/unless}}>
         {{#each ch.options as |opt|}}
         <option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{opt.label}}</option>
         {{/each}}
@@ -40,7 +40,7 @@
       {{#if ch.booleen}}
       <span class="effet-valeur-fixe">{{localize "AGONE.Effets.Oui"}}</span>
       {{else}}
-      <input type="number" class="stat-num" data-effet-champ="value" value="{{ch.value}}"
+      <input type="number" aria-label='{{localize "AGONE.Effets.Valeur"}}' class="stat-num" data-effet-champ="value" value="{{ch.value}}"
              data-tooltip='{{localize "AGONE.Effets.Valeur"}}' {{#unless @root.editable}}disabled{{/unless}} />
       {{/if}}
       {{else}}
@@ -49,14 +49,14 @@
       <span class="effet-valeur-fixe">{{ch.value}}</span>
       {{/if}}
       {{#if @root.editable}}
-      <a class="btn-icon" data-action="modifSupprimer" data-tooltip='{{localize "AGONE.Effets.SupprimerModif"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.SupprimerModif"}}'><i class="fas fa-times"></i></a>
+      <a class="btn-icon" data-action="modifSupprimer" data-tooltip='{{localize "AGONE.Effets.SupprimerModif"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Effets.SupprimerModif"}}'><i aria-hidden="true" class="fas fa-times"></i></a>
       {{/if}}
     </div>
     {{/each}}
 
     {{#if @root.editable}}
     <button type="button" class="effet-ajout" data-action="modifAjouter">
-      <i class="fas fa-plus"></i> {{localize "AGONE.Effets.AjouterModif"}}
+      <i aria-hidden="true" class="fas fa-plus"></i> {{localize "AGONE.Effets.AjouterModif"}}
     </button>
     {{/if}}
   </div>

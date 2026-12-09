@@ -5,15 +5,15 @@
 
   <button type="button" class="acw-date acw-clickable" data-action="openCalendrier"
           data-tooltip='{{localize "AGONE.Ui.OuvrirCalendrier"}}'>
-    <i class="fas fa-calendar-alt"></i>
+    <i aria-hidden="true" class="fas fa-calendar-alt"></i>
     <span>{{dateCourte}}</span>
   </button>
 
   <span class="acw-time" data-tooltip="{{periode.label}}">
-    <i class="fas {{periode.icone}}"></i> {{timeStr}}
+    <i aria-hidden="true" class="fas {{periode.icone}}"></i> {{timeStr}}
   </span>
 
-  <span class="acw-moon" data-tooltip="{{moonPhase.label}}"><i class="{{moonPhase.icon}}"></i></span>
+  <span class="acw-moon" role="img" aria-label="{{moonPhase.label}}" data-tooltip="{{moonPhase.label}}"><i class="{{moonPhase.icon}}" aria-hidden="true"></i></span>
 
   {{#if isGM}}
   <button type="button" class="acw-meteo acw-clickable" data-action="cycleMeteo"
@@ -21,7 +21,7 @@
     <i class="{{meteoIcon}}"></i> <span class="acw-meteo-label">{{meteoLabel}}</span>
   </button>
   {{else}}
-  <span class="acw-meteo" data-tooltip="{{meteoLabel}}"><i class="{{meteoIcon}}"></i></span>
+  <span class="acw-meteo" role="img" aria-label="{{meteoLabel}}" data-tooltip="{{meteoLabel}}"><i class="{{meteoIcon}}"></i></span>
   {{/if}}
 
 </div>

@@ -1,19 +1,19 @@
 <form class="agone sheet item arme" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
     <div class="header-fields">
-      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomArme"}}' /></h1>
+      <h1 class="charname"><input aria-label='{{localize "AGONE.NomArme"}}' name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomArme"}}' /></h1>
     </div>
   </header>
   <section class="sheet-body">
     <div class="item-form-grid arme-grid">
       <div class="form-group">
         <label>{{localize "AGONE.TAI"}}</label>
-        <input type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.TAI"}}' type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.TypeArme"}}</label>
-        <select name="system.type">
+        <select aria-label='{{localize "AGONE.TypeArme"}}' name="system.type">
           <option value="P" {{#if (eq system.type "P")}}selected{{/if}}>{{localize "AGONE.Percutant"}}</option>
           <option value="T" {{#if (eq system.type "T")}}selected{{/if}}>{{localize "AGONE.Tranchant"}}</option>
           <option value="PT" {{#if (eq system.type "PT")}}selected{{/if}}>{{localize "AGONE.PercutantEtTranchant"}}</option>
@@ -24,7 +24,7 @@
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.StyleArme"}}</label>
-        <select name="system.style">
+        <select aria-label='{{localize "AGONE.StyleArme"}}' name="system.style">
           <option value="melee" {{#if (eq system.style "melee")}}selected{{/if}}>{{localize "AGONE.Melee"}}</option>
           <option value="jet" {{#if (eq system.style "jet")}}selected{{/if}}>{{localize "AGONE.Jet"}}</option>
           <option value="trait" {{#if (eq system.style "trait")}}selected{{/if}}>{{localize "AGONE.Trait"}}</option>
@@ -35,45 +35,45 @@
       {{#if (eq system.style "bouclier")}}
       <div class="form-group">
         <label>{{localize "AGONE.Protection"}}</label>
-        <input type="number" name="system.protection" value="{{system.protection}}" class="stat-num" min="0" />
+        <input aria-label='{{localize "AGONE.Protection"}}' type="number" name="system.protection" value="{{system.protection}}" class="stat-num" min="0" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.MalusAgi"}}</label>
-        <input type="number" name="system.malusAgi" value="{{system.malusAgi}}" class="stat-num" min="0" />
+        <input aria-label='{{localize "AGONE.MalusAgi"}}' type="number" name="system.malusAgi" value="{{system.malusAgi}}" class="stat-num" min="0" />
       </div>
       {{/if}}
       <div class="form-group">
         <label>{{localize "AGONE.InitBonus"}}</label>
-        <input type="number" name="system.initBonus" value="{{system.initBonus}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.InitBonus"}}' type="number" name="system.initBonus" value="{{system.initBonus}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.AttackBonus"}}</label>
-        <input type="number" name="system.attackBonus" value="{{system.attackBonus}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.AttackBonus"}}' type="number" name="system.attackBonus" value="{{system.attackBonus}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.DefenseBonus"}}</label>
-        <input type="number" name="system.defenseBonus" value="{{system.defenseBonus}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.DefenseBonus"}}' type="number" name="system.defenseBonus" value="{{system.defenseBonus}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Dommages"}}</label>
-        <input type="number" name="system.dommages" value="{{system.dommages}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.Dommages"}}' type="number" name="system.dommages" value="{{system.dommages}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Portee"}}</label>
-        <input type="text" name="system.portee" value="{{system.portee}}" placeholder='{{localize "AGONE.Ui.PorteeExemple"}}' />
+        <input aria-label='{{localize "AGONE.Portee"}}' type="text" name="system.portee" value="{{system.portee}}" placeholder='{{localize "AGONE.Ui.PorteeExemple"}}' />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.ReqFor"}}</label>
-        <input type="number" name="system.reqFor" value="{{system.reqFor}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.ReqFor"}}' type="number" name="system.reqFor" value="{{system.reqFor}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.ReqAgi"}}</label>
-        <input type="number" name="system.reqAgi" value="{{system.reqAgi}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.ReqAgi"}}' type="number" name="system.reqAgi" value="{{system.reqAgi}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.CompetenceLiee"}}</label>
         {{#if isEmbedded}}
-        <select name="system.competence">
+        <select aria-label='{{localize "AGONE.CompetenceLiee"}}' name="system.competence">
           <option value="">{{localize "AGONE.Ui.AucuneOption"}}</option>
           {{#each actorCompetences as |c|}}
           <option value="{{c.domaine}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
@@ -85,7 +85,7 @@
         <span class="comp-score-preview comp-manquante">{{localize "AGONE.Ui.Introuvable" nom=system.competence}}</span>
         {{/if}}
         {{else}}
-        <input type="text" name="system.competence" value="{{system.competence}}"
+        <input aria-label='{{localize "AGONE.DomaineCompetence"}}' type="text" name="system.competence" value="{{system.competence}}"
                list="agone-comp-domaines" placeholder='{{localize "AGONE.DomaineCompetence"}}' />
         <datalist id="agone-comp-domaines">
           {{#each worldCompDomaines as |d|}}
@@ -96,7 +96,7 @@
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Poids"}}</label>
-        <input type="number" name="system.poids" value="{{system.poids}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.Poids"}}' type="number" name="system.poids" value="{{system.poids}}" class="stat-num" />
       </div>
     </div>
 

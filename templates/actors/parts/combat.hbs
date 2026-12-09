@@ -6,7 +6,7 @@
 
     <!-- SANTÉ -->
     <div class="combat-card sante-card">
-      <h3 class="combat-card-title"><i class="fas fa-heartbeat"></i> {{localize "AGONE.EtatSante"}}</h3>
+      <h3 class="combat-card-title"><i class="fas fa-heartbeat" aria-hidden="true"></i> {{localize "AGONE.EtatSante"}}</h3>
 
       <!-- Barre PdV -->
       <div class="pdv-bar-wrap">
@@ -20,13 +20,13 @@
           <div class="pdv-fill" style="width:{{pdvPercent}}%;"></div>
         </div>
         <div class="pdv-seuils-row">
-          <span class="seuil-item seuil-bg" data-tooltip='{{localize "AGONE.Combat.SeuilBGTooltip"}}'>BG {{system.seuilBlessureGrave}}</span>
-          <span class="seuil-item seuil-bc" data-tooltip='{{localize "AGONE.Combat.SeuilBCTooltip"}}'>BC {{system.seuilBlessureCritique}}</span>
+          <span class="seuil-item seuil-bg" data-tooltip='{{localize "AGONE.Combat.SeuilBGTooltip"}}' tabindex="0" aria-label='{{localize "AGONE.Combat.SeuilBGTooltip"}} : {{system.seuilBlessureGrave}}'>BG {{system.seuilBlessureGrave}}</span>
+          <span class="seuil-item seuil-bc" data-tooltip='{{localize "AGONE.Combat.SeuilBCTooltip"}}' tabindex="0" aria-label='{{localize "AGONE.Combat.SeuilBCTooltip"}} : {{system.seuilBlessureCritique}}'>BC {{system.seuilBlessureCritique}}</span>
           <span class="pdv-bonus-inline">
             <span class="pdv-bonus-label">+1d10</span>
-            <input type="number" name="system.pdv.bonusDe" value="{{system.pdv.bonusDe}}" class="stat-num pdv-bonus-input" min="0" max="10" />
+            <input aria-label="{{localize 'AGONE.A11y.BonusDePdV'}}" type="number" name="system.pdv.bonusDe" value="{{system.pdv.bonusDe}}" class="stat-num pdv-bonus-input" min="0" max="10" />
             {{#if isOwner}}
-            <button type="button" class="roll-btn-small btn-bonus-de" data-action="rollBonusDe" data-tooltip='{{localize "AGONE.LancerBonusDe"}}' aria-label='{{localize "AGONE.LancerBonusDe"}}'><i class="fas fa-dice-d10"></i></button>
+            <button type="button" class="roll-btn-small btn-bonus-de" data-action="rollBonusDe" data-tooltip='{{localize "AGONE.LancerBonusDe"}}' aria-label='{{localize "AGONE.LancerBonusDe"}}'><i class="fas fa-dice-d10" aria-hidden="true"></i></button>
             {{/if}}
           </span>
         </div>
@@ -55,7 +55,7 @@
         </div>
         <label class="bc-row {{#if system.blessuresCritique}}bc-active{{/if}}">
           <input type="checkbox" name="system.blessuresCritique" {{#if system.blessuresCritique}}checked{{/if}} />
-          <i class="fas fa-skull"></i>
+          <i class="fas fa-skull" aria-hidden="true"></i>
           <span>{{localize "AGONE.BlessuresCritiques"}}</span>
         </label>
       </div>
@@ -63,35 +63,35 @@
 
     <!-- STATS DE COMBAT -->
     <div class="combat-card cstats-card">
-      <h3 class="combat-card-title"><i class="fas fa-khanda"></i> {{localize "AGONE.StatsCombat"}}</h3>
+      <h3 class="combat-card-title"><i class="fas fa-khanda" aria-hidden="true"></i> {{localize "AGONE.StatsCombat"}}</h3>
       <div class="cstats-grid">
         <div class="cstat-item">
-          <button type="button" class="cstat-roll" data-action="rollInitiative" data-tooltip='{{localize "AGONE.JeterInitiative"}}' aria-label='{{localize "AGONE.JeterInitiative"}}'><i class="fas fa-bolt"></i></button>
+          <button type="button" class="cstat-roll" data-action="rollInitiative" data-tooltip='{{localize "AGONE.JeterInitiative"}}' aria-label='{{localize "AGONE.JeterInitiative"}}'><i class="fas fa-bolt" aria-hidden="true"></i></button>
           <span class="cstat-score">{{system.initiative}}</span>
           <span class="cstat-label">{{localize "AGONE.Initiative"}}</span>
         </div>
         <div class="cstat-item">
-          <button type="button" class="cstat-roll" data-action="rollDefenseNaturelle" data-tooltip='{{localize "AGONE.JeterDefenseNaturelle"}}' aria-label='{{localize "AGONE.JeterDefenseNaturelle"}}'><i class="fas fa-shield-alt"></i></button>
+          <button type="button" class="cstat-roll" data-action="rollDefenseNaturelle" data-tooltip='{{localize "AGONE.JeterDefenseNaturelle"}}' aria-label='{{localize "AGONE.JeterDefenseNaturelle"}}'><i class="fas fa-shield-alt" aria-hidden="true"></i></button>
           <span class="cstat-score">{{system.defenseNaturelle}}</span>
           <span class="cstat-label">{{localize "AGONE.DefenseNaturelle"}}</span>
         </div>
         <div class="cstat-item">
-          <button type="button" class="cstat-roll" data-action="rollEsquive" data-tooltip='{{localize "AGONE.JeterEsquive"}}' aria-label='{{localize "AGONE.JeterEsquive"}}'><i class="fas fa-running"></i></button>
+          <button type="button" class="cstat-roll" data-action="rollEsquive" data-tooltip='{{localize "AGONE.JeterEsquive"}}' aria-label='{{localize "AGONE.JeterEsquive"}}'><i class="fas fa-running" aria-hidden="true"></i></button>
           <span class="cstat-score">{{system.esquiveTotal}}</span>
           <span class="cstat-label">{{localize "AGONE.Esquive"}}</span>
         </div>
         <div class="cstat-item">
-          <span class="cstat-roll cstat-passive"><i class="fas fa-crosshairs"></i></span>
+          <span class="cstat-roll cstat-passive"><i class="fas fa-crosshairs" aria-hidden="true"></i></span>
           <span class="cstat-score">{{system.esquiveDistance}}</span>
           <span class="cstat-label">{{localize "AGONE.Combat.EsquiveDist"}}</span>
         </div>
         <div class="cstat-item">
-          <span class="cstat-roll cstat-passive"><i class="fas fa-hammer"></i></span>
+          <span class="cstat-roll cstat-passive"><i class="fas fa-hammer" aria-hidden="true"></i></span>
           <span class="cstat-score">{{system.bd}}</span>
           <span class="cstat-label">{{localize "AGONE.BD"}}</span>
         </div>
         <div class="cstat-item">
-          <span class="cstat-roll cstat-passive"><i class="fas fa-shield-halved"></i></span>
+          <span class="cstat-roll cstat-passive"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
           <span class="cstat-score">{{system.armure.protection}}</span>
           <span class="cstat-label">{{localize "AGONE.Combat.ProTotale"}}</span>
         </div>

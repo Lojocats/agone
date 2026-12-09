@@ -1,52 +1,52 @@
 <form class="agone sheet item demon" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
     <div class="header-fields">
-      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.Nom"}}' /></h1>
+      <h1 class="charname"><input aria-label='{{localize "AGONE.Nom"}}' name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.Nom"}}' /></h1>
     </div>
   </header>
   <section class="sheet-body">
     <div class="item-form-grid">
       <div class="form-group">
         <label>{{localize "AGONE.Origine"}}</label>
-        <input type="text" name="system.origine" value="{{system.origine}}" />
+        <input aria-label='{{localize "AGONE.Origine"}}' type="text" name="system.origine" value="{{system.origine}}" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Opacite"}}</label>
-        <input type="number" name="system.opacite" value="{{system.opacite}}" class="stat-num" min="0" />
+        <input aria-label='{{localize "AGONE.Opacite"}}' type="number" name="system.opacite" value="{{system.opacite}}" class="stat-num" min="0" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.DIF"}}</label>
-        <input type="number" name="system.dif" value="{{system.dif}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.DIF"}}' type="number" name="system.dif" value="{{system.dif}}" class="stat-num" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Empathie"}}</label>
-        <input type="number" name="system.empathie" value="{{system.empathie}}" class="stat-num" min="0" />
+        <input aria-label='{{localize "AGONE.Empathie"}}' type="number" name="system.empathie" value="{{system.empathie}}" class="stat-num" min="0" />
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Densite"}}</label>
         <span>
-          <input type="number" name="system.densite.valeur" value="{{system.densite.valeur}}" class="stat-num" min="0" />
-          / <input type="number" name="system.densite.max" value="{{system.densite.max}}" class="stat-num" min="0" />
+          <input aria-label='{{localize "AGONE.Densite"}}' type="number" name="system.densite.valeur" value="{{system.densite.valeur}}" class="stat-num" min="0" />
+          / <input aria-label='{{localize "AGONE.Densite"}} {{localize "AGONE.Max"}}' type="number" name="system.densite.max" value="{{system.densite.max}}" class="stat-num" min="0" />
         </span>
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Endurance"}}</label>
         <span>
-          <input type="number" name="system.endurance.valeur" value="{{system.endurance.valeur}}" class="stat-num" min="0" />
-          / <input type="number" name="system.endurance.max" value="{{system.endurance.max}}" class="stat-num" min="0" />
+          <input aria-label='{{localize "AGONE.Endurance"}}' type="number" name="system.endurance.valeur" value="{{system.endurance.valeur}}" class="stat-num" min="0" />
+          / <input aria-label='{{localize "AGONE.Endurance"}} {{localize "AGONE.Max"}}' type="number" name="system.endurance.max" value="{{system.endurance.max}}" class="stat-num" min="0" />
         </span>
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Memoire"}}</label>
         <span>
-          <input type="number" name="system.memoire.valeur" value="{{system.memoire.valeur}}" class="stat-num" min="0" />
-          / <input type="number" name="system.memoire.max" value="{{system.memoire.max}}" class="stat-num" min="0" />
+          <input aria-label='{{localize "AGONE.Memoire"}}' type="number" name="system.memoire.valeur" value="{{system.memoire.valeur}}" class="stat-num" min="0" />
+          / <input aria-label='{{localize "AGONE.Memoire"}} {{localize "AGONE.Max"}}' type="number" name="system.memoire.max" value="{{system.memoire.max}}" class="stat-num" min="0" />
         </span>
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.AptitudeConjuration"}}</label>
-        <input type="number" name="system.aptitudeConjuration" value="{{system.aptitudeConjuration}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.AptitudeConjuration"}}' type="number" name="system.aptitudeConjuration" value="{{system.aptitudeConjuration}}" class="stat-num" />
       </div>
     </div>
     <div class="form-group description-group">

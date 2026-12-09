@@ -12,10 +12,10 @@
         <div class="aspect-values">
           <div class="aspect-stat">
             <label>{{localize "AGONE.Corps"}}</label>
-            <input type="number" data-field="system.corps.score" data-raw-input="corps" value="{{rawAspect.corps}}" class="stat-num aspect-num" />
+            <input aria-label="{{localize 'AGONE.Corps'}}" type="number" data-field="system.corps.score" data-raw-input="corps" value="{{rawAspect.corps}}" class="stat-num aspect-num" />
             <span class="derived-val aspect-total-val">{{system.corps.score}}</span>
-            {{#if reserveCarac.corps}}<span class="reserve-badge" data-tooltip="{{reserveCarac.corps.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.corps.valeur}}</span>{{/if}}
-            {{#if showLevelUpAspect}}<input type="number" name="system.corps.exp" value="{{system.corps.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeCorps"}}' />{{/if}}
+            {{#if reserveCarac.corps}}<span class="reserve-badge" data-tooltip="{{reserveCarac.corps.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.corps.tooltip}} : {{reserveCarac.corps.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.corps.valeur}}</span>{{/if}}
+            {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Corps'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.corps.exp" value="{{system.corps.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeCorps"}}' />{{/if}}
           </div>
           {{#if bonusRacialAspect.corps}}
           <div class="aspect-stat racial" data-tooltip="{{#if (lt bonusRacialAspect.corps 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">
@@ -32,7 +32,7 @@
           <div class="aspect-stat noir">
             <label>{{localize "AGONE.Noir"}}</label>
             <span class="derived-val noir-val">{{system.corpsNoirTotal}}</span>
-            <input type="number" name="system.corps.noir" value="{{system.corps.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
+            <input aria-label="{{localize 'AGONE.Corps'}} ({{localize 'AGONE.Noir'}})" type="number" name="system.corps.noir" value="{{system.corps.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
           </div>
           <div class="aspect-stat derived">
             <label>{{localize "AGONE.Bonus"}}</label>
@@ -44,13 +44,13 @@
                     data-type="aspect" data-key="corps" data-cout="{{xpCout.corps}}" data-crea-cout="{{creaCout.corps}}"
                     data-tooltip='{{#if achatAspect.corps.raison}}{{achatAspect.corps.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{xpCout.corps}} XP){{/if}}'
                     {{#if achatAspect.corps.disabled}}disabled{{/if}}>
-              <i class="fas fa-arrow-up"></i> {{xpCout.corps}}
+              <i class="fas fa-arrow-up" aria-hidden="true"></i> {{xpCout.corps}}
             </button>
             <button type="button" class="leveldown-btn" data-action="levelDown"
                     data-type="aspect" data-key="corps"
                     data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                     {{#unless system.corps.score}}disabled{{/unless}}>
-              <i class="fas fa-arrow-down"></i> {{coutAfficheDown.corps}}
+              <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.corps}}
             </button>
           </div>
           {{/if}}
@@ -63,10 +63,10 @@
         <div class="aspect-values">
           <div class="aspect-stat">
             <label>{{localize "AGONE.Esprit"}}</label>
-            <input type="number" data-field="system.esprit.score" data-raw-input="esprit" value="{{rawAspect.esprit}}" class="stat-num aspect-num" />
+            <input aria-label="{{localize 'AGONE.Esprit'}}" type="number" data-field="system.esprit.score" data-raw-input="esprit" value="{{rawAspect.esprit}}" class="stat-num aspect-num" />
             <span class="derived-val aspect-total-val">{{system.esprit.score}}</span>
-            {{#if reserveCarac.esprit}}<span class="reserve-badge" data-tooltip="{{reserveCarac.esprit.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.esprit.valeur}}</span>{{/if}}
-            {{#if showLevelUpAspect}}<input type="number" name="system.esprit.exp" value="{{system.esprit.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeEsprit"}}' />{{/if}}
+            {{#if reserveCarac.esprit}}<span class="reserve-badge" data-tooltip="{{reserveCarac.esprit.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.esprit.tooltip}} : {{reserveCarac.esprit.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.esprit.valeur}}</span>{{/if}}
+            {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Esprit'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.esprit.exp" value="{{system.esprit.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeEsprit"}}' />{{/if}}
           </div>
           {{#if bonusRacialAspect.esprit}}
           <div class="aspect-stat racial" data-tooltip="{{#if (lt bonusRacialAspect.esprit 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">
@@ -83,7 +83,7 @@
           <div class="aspect-stat noir">
             <label>{{localize "AGONE.Noir"}}</label>
             <span class="derived-val noir-val">{{system.espritNoirTotal}}</span>
-            <input type="number" name="system.esprit.noir" value="{{system.esprit.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
+            <input aria-label="{{localize 'AGONE.Esprit'}} ({{localize 'AGONE.Noir'}})" type="number" name="system.esprit.noir" value="{{system.esprit.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
           </div>
           <div class="aspect-stat derived">
             <label>{{localize "AGONE.Bonus"}}</label>
@@ -95,13 +95,13 @@
                     data-type="aspect" data-key="esprit" data-cout="{{xpCout.esprit}}" data-crea-cout="{{creaCout.esprit}}"
                     data-tooltip='{{#if achatAspect.esprit.raison}}{{achatAspect.esprit.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{xpCout.esprit}} XP){{/if}}'
                     {{#if achatAspect.esprit.disabled}}disabled{{/if}}>
-              <i class="fas fa-arrow-up"></i> {{xpCout.esprit}}
+              <i class="fas fa-arrow-up" aria-hidden="true"></i> {{xpCout.esprit}}
             </button>
             <button type="button" class="leveldown-btn" data-action="levelDown"
                     data-type="aspect" data-key="esprit"
                     data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                     {{#unless system.esprit.score}}disabled{{/unless}}>
-              <i class="fas fa-arrow-down"></i> {{coutAfficheDown.esprit}}
+              <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.esprit}}
             </button>
           </div>
           {{/if}}
@@ -114,10 +114,10 @@
         <div class="aspect-values">
           <div class="aspect-stat">
             <label>{{localize "AGONE.Ame"}}</label>
-            <input type="number" data-field="system.ame.score" data-raw-input="ame" value="{{rawAspect.ame}}" class="stat-num aspect-num" />
+            <input aria-label="{{localize 'AGONE.Ame'}}" type="number" data-field="system.ame.score" data-raw-input="ame" value="{{rawAspect.ame}}" class="stat-num aspect-num" />
             <span class="derived-val aspect-total-val">{{system.ame.score}}</span>
-            {{#if reserveCarac.ame}}<span class="reserve-badge" data-tooltip="{{reserveCarac.ame.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.ame.valeur}}</span>{{/if}}
-            {{#if showLevelUpAspect}}<input type="number" name="system.ame.exp" value="{{system.ame.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeAme"}}' />{{/if}}
+            {{#if reserveCarac.ame}}<span class="reserve-badge" data-tooltip="{{reserveCarac.ame.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.ame.tooltip}} : {{reserveCarac.ame.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.ame.valeur}}</span>{{/if}}
+            {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Ame'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.ame.exp" value="{{system.ame.exp}}" class="stat-num aspect-num exp" data-tooltip='{{localize "AGONE.ExpReserveeAme"}}' />{{/if}}
           </div>
           {{#if bonusRacialAspect.ame}}
           <div class="aspect-stat racial" data-tooltip="{{#if (lt bonusRacialAspect.ame 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">
@@ -134,7 +134,7 @@
           <div class="aspect-stat noir">
             <label>{{localize "AGONE.Noir"}}</label>
             <span class="derived-val noir-val">{{system.ameNoirTotal}}</span>
-            <input type="number" name="system.ame.noir" value="{{system.ame.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
+            <input aria-label="{{localize 'AGONE.Ame'}} ({{localize 'AGONE.Noir'}})" type="number" name="system.ame.noir" value="{{system.ame.noir}}" class="stat-num aspect-num noir-base" data-tooltip='{{localize "AGONE.ValeurBaseTooltip"}}' />
           </div>
           <div class="aspect-stat derived">
             <label>{{localize "AGONE.Bonus"}}</label>
@@ -146,13 +146,13 @@
                     data-type="aspect" data-key="ame" data-cout="{{xpCout.ame}}" data-crea-cout="{{creaCout.ame}}"
                     data-tooltip='{{#if achatAspect.ame.raison}}{{achatAspect.ame.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{xpCout.ame}} XP){{/if}}'
                     {{#if achatAspect.ame.disabled}}disabled{{/if}}>
-              <i class="fas fa-arrow-up"></i> {{xpCout.ame}}
+              <i class="fas fa-arrow-up" aria-hidden="true"></i> {{xpCout.ame}}
             </button>
             <button type="button" class="leveldown-btn" data-action="levelDown"
                     data-type="aspect" data-key="ame"
                     data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                     {{#unless system.ame.score}}disabled{{/unless}}>
-              <i class="fas fa-arrow-down"></i> {{coutAfficheDown.ame}}
+              <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.ame}}
             </button>
           </div>
           {{/if}}
@@ -178,71 +178,71 @@
     <div class="derived-grid">
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.melee}}">
-        <span class="cstat-roll cstat-passive"><i class="fas fa-fist-raised"></i></span>
+        <span class="cstat-roll cstat-passive"><i class="fas fa-fist-raised" aria-hidden="true"></i></span>
         <span class="cstat-score">{{system.melee}}</span>
-        {{#if bonusDeriveSupp.melee}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.melee 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.melee 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.melee 0)}}+{{/if}}{{bonusDeriveSupp.melee}}</span>{{/if}}
+        {{#if bonusDeriveSupp.melee}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.melee 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.melee 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.melee 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.melee 0)}}+{{/if}}{{bonusDeriveSupp.melee}}'>{{#if (gt bonusDeriveSupp.melee 0)}}+{{/if}}{{bonusDeriveSupp.melee}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.Melee"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.tir}}">
-        <span class="cstat-roll cstat-passive"><i class="fas fa-crosshairs"></i></span>
+        <span class="cstat-roll cstat-passive"><i class="fas fa-crosshairs" aria-hidden="true"></i></span>
         <span class="cstat-score">{{system.tir}}</span>
-        {{#if bonusDeriveSupp.tir}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.tir 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.tir 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.tir 0)}}+{{/if}}{{bonusDeriveSupp.tir}}</span>{{/if}}
+        {{#if bonusDeriveSupp.tir}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.tir 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.tir 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.tir 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.tir 0)}}+{{/if}}{{bonusDeriveSupp.tir}}'>{{#if (gt bonusDeriveSupp.tir 0)}}+{{/if}}{{bonusDeriveSupp.tir}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.Tir"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.art}}">
-        <span class="cstat-roll cstat-passive"><i class="fas fa-palette"></i></span>
+        <span class="cstat-roll cstat-passive"><i class="fas fa-palette" aria-hidden="true"></i></span>
         <span class="cstat-score">{{system.art}}</span>
-        {{#if bonusDonArt}}<span class="racial-bonus-badge {{#if (lt bonusDonArt 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonArt 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDonArt 0)}}+{{/if}}{{bonusDonArt}}</span>{{/if}}
-        {{#if bonusDeriveSupp.art}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.art 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.art 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.art 0)}}+{{/if}}{{bonusDeriveSupp.art}}</span>{{/if}}
+        {{#if bonusDonArt}}<span class="racial-bonus-badge {{#if (lt bonusDonArt 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonArt 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDonArt 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDonArt 0)}}+{{/if}}{{bonusDonArt}}'>{{#if (gt bonusDonArt 0)}}+{{/if}}{{bonusDonArt}}</span>{{/if}}
+        {{#if bonusDeriveSupp.art}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.art 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.art 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.art 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.art 0)}}+{{/if}}{{bonusDeriveSupp.art}}'>{{#if (gt bonusDeriveSupp.art 0)}}+{{/if}}{{bonusDeriveSupp.art}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.Art"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.initiative}}">
-        <button type="button" class="cstat-roll" data-action="rollInitiative" data-tooltip='{{localize "AGONE.JeterInitiative"}}' aria-label='{{localize "AGONE.JeterInitiative"}}'><i class="fas fa-bolt"></i></button>
+        <button type="button" class="cstat-roll" data-action="rollInitiative" data-tooltip='{{localize "AGONE.JeterInitiative"}}' aria-label='{{localize "AGONE.JeterInitiative"}}'><i class="fas fa-bolt" aria-hidden="true"></i></button>
         <span class="cstat-score">{{system.initiative}}</span>
-        {{#if bonusDonInitiative}}<span class="racial-bonus-badge {{#if (lt bonusDonInitiative 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonInitiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDonInitiative 0)}}+{{/if}}{{bonusDonInitiative}}</span>{{/if}}
-        {{#if bonusDeriveSupp.initiative}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.initiative 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.initiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.initiative 0)}}+{{/if}}{{bonusDeriveSupp.initiative}}</span>{{/if}}
+        {{#if bonusDonInitiative}}<span class="racial-bonus-badge {{#if (lt bonusDonInitiative 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonInitiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDonInitiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDonInitiative 0)}}+{{/if}}{{bonusDonInitiative}}'>{{#if (gt bonusDonInitiative 0)}}+{{/if}}{{bonusDonInitiative}}</span>{{/if}}
+        {{#if bonusDeriveSupp.initiative}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.initiative 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.initiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.initiative 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.initiative 0)}}+{{/if}}{{bonusDeriveSupp.initiative}}'>{{#if (gt bonusDeriveSupp.initiative 0)}}+{{/if}}{{bonusDeriveSupp.initiative}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.Initiative"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.initMagique}}">
-        <button type="button" class="cstat-roll" data-action="rollInitiativeMagique" data-tooltip='{{localize "AGONE.JeterInitMagique"}}' aria-label='{{localize "AGONE.JeterInitMagique"}}'><i class="fas fa-magic"></i></button>
+        <button type="button" class="cstat-roll" data-action="rollInitiativeMagique" data-tooltip='{{localize "AGONE.JeterInitMagique"}}' aria-label='{{localize "AGONE.JeterInitMagique"}}'><i class="fas fa-magic" aria-hidden="true"></i></button>
         <span class="cstat-score">{{system.initMagique}}</span>
-        {{#if bonusDeriveSupp.initMagique}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.initMagique 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.initMagique 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.initMagique 0)}}+{{/if}}{{bonusDeriveSupp.initMagique}}</span>{{/if}}
+        {{#if bonusDeriveSupp.initMagique}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.initMagique 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.initMagique 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.initMagique 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.initMagique 0)}}+{{/if}}{{bonusDeriveSupp.initMagique}}'>{{#if (gt bonusDeriveSupp.initMagique 0)}}+{{/if}}{{bonusDeriveSupp.initMagique}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.InitMagique"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.defenseNaturelle}}">
-        <button type="button" class="cstat-roll" data-action="rollDefenseNaturelle" data-tooltip='{{localize "AGONE.JeterDefenseNat"}}' aria-label='{{localize "AGONE.JeterDefenseNat"}}'><i class="fas fa-shield-alt"></i></button>
+        <button type="button" class="cstat-roll" data-action="rollDefenseNaturelle" data-tooltip='{{localize "AGONE.JeterDefenseNat"}}' aria-label='{{localize "AGONE.JeterDefenseNat"}}'><i class="fas fa-shield-alt" aria-hidden="true"></i></button>
         <span class="cstat-score">{{system.defenseNaturelle}}</span>
-        {{#if bonusDeriveSupp.defenseNaturelle}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.defenseNaturelle 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.defenseNaturelle 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.defenseNaturelle 0)}}+{{/if}}{{bonusDeriveSupp.defenseNaturelle}}</span>{{/if}}
+        {{#if bonusDeriveSupp.defenseNaturelle}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.defenseNaturelle 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.defenseNaturelle 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.defenseNaturelle 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.defenseNaturelle 0)}}+{{/if}}{{bonusDeriveSupp.defenseNaturelle}}'>{{#if (gt bonusDeriveSupp.defenseNaturelle 0)}}+{{/if}}{{bonusDeriveSupp.defenseNaturelle}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.DefenseNaturelle"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.bd}}">
-        <span class="cstat-roll cstat-passive"><i class="fas fa-hammer"></i></span>
+        <span class="cstat-roll cstat-passive"><i class="fas fa-hammer" aria-hidden="true"></i></span>
         <span class="cstat-score">{{system.bd}}</span>
-        {{#if bonusDeriveSupp.bd}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.bd 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.bd 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.bd 0)}}+{{/if}}{{bonusDeriveSupp.bd}}</span>{{/if}}
+        {{#if bonusDeriveSupp.bd}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.bd 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.bd 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.bd 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.bd 0)}}+{{/if}}{{bonusDeriveSupp.bd}}'>{{#if (gt bonusDeriveSupp.bd 0)}}+{{/if}}{{bonusDeriveSupp.bd}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.BD"}}</span>
       </div>
 
       <div class="cstat-item" data-tooltip="{{tooltipsDerives.esquive}}">
-        <button type="button" class="cstat-roll" data-action="rollEsquive" data-tooltip='{{localize "AGONE.JeterEsquive"}}' aria-label='{{localize "AGONE.JeterEsquive"}}'><i class="fas fa-running"></i></button>
+        <button type="button" class="cstat-roll" data-action="rollEsquive" data-tooltip='{{localize "AGONE.JeterEsquive"}}' aria-label='{{localize "AGONE.JeterEsquive"}}'><i class="fas fa-running" aria-hidden="true"></i></button>
         <span class="cstat-score">{{system.esquiveTotal}}</span>
-        {{#if bonusDeriveSupp.esquive}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.esquive 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.esquive 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.esquive 0)}}+{{/if}}{{bonusDeriveSupp.esquive}}</span>{{/if}}
+        {{#if bonusDeriveSupp.esquive}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.esquive 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.esquive 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.esquive 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.esquive 0)}}+{{/if}}{{bonusDeriveSupp.esquive}}'>{{#if (gt bonusDeriveSupp.esquive 0)}}+{{/if}}{{bonusDeriveSupp.esquive}}</span>{{/if}}
         <span class="cstat-label">{{localize "AGONE.EsquiveTotal"}}</span>
       </div>
 
       <div class="cstat-item cstat-emprise" data-tooltip="{{tooltipsDerives.emprise}}">
-        <button type="button" class="cstat-roll" data-action="rollEmpriseAttr" data-tooltip='{{localize "AGONE.JeterEmprise"}}' aria-label='{{localize "AGONE.JeterEmprise"}}'><i class="fas fa-fire"></i></button>
+        <button type="button" class="cstat-roll" data-action="rollEmpriseAttr" data-tooltip='{{localize "AGONE.JeterEmprise"}}' aria-label='{{localize "AGONE.JeterEmprise"}}'><i class="fas fa-fire" aria-hidden="true"></i></button>
         <span class="cstat-score">{{system.emprise}}</span>
-        {{#if bonusDonEmprise}}<span class="racial-bonus-badge {{#if (lt bonusDonEmprise 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonEmprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDonEmprise 0)}}+{{/if}}{{bonusDonEmprise}}</span>{{/if}}
-        {{#if bonusDeriveSupp.emprise}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.emprise 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.emprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusDeriveSupp.emprise 0)}}+{{/if}}{{bonusDeriveSupp.emprise}}</span>{{/if}}
+        {{#if bonusDonEmprise}}<span class="racial-bonus-badge {{#if (lt bonusDonEmprise 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDonEmprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDonEmprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDonEmprise 0)}}+{{/if}}{{bonusDonEmprise}}'>{{#if (gt bonusDonEmprise 0)}}+{{/if}}{{bonusDonEmprise}}</span>{{/if}}
+        {{#if bonusDeriveSupp.emprise}}<span class="racial-bonus-badge {{#if (lt bonusDeriveSupp.emprise 0)}}racial-neg{{else}}racial-pos{{/if}}" data-tooltip='{{#if (lt bonusDeriveSupp.emprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusDeriveSupp.emprise 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusDeriveSupp.emprise 0)}}+{{/if}}{{bonusDeriveSupp.emprise}}'>{{#if (gt bonusDeriveSupp.emprise 0)}}+{{/if}}{{bonusDeriveSupp.emprise}}</span>{{/if}}
         <div class="cstat-emprise-wrap">
           <span class="cstat-label">{{localize "AGONE.Emprise"}}</span>
-          <select name="system.typeMage" class="emprise-type-select" data-tooltip='{{localize "AGONE.ObedienceMagique"}}'>
+          <select aria-label="{{localize 'AGONE.ObedienceMagique'}}" name="system.typeMage" class="emprise-type-select" data-tooltip='{{localize "AGONE.ObedienceMagique"}}'>
             <option value="jorniste" {{#if (eq system.typeMage "jorniste")}}selected{{/if}}>{{localize "AGONE.JornisteDetail"}}</option>
             <option value="eclipsiste"    {{#if (eq system.typeMage "eclipsiste")}}selected{{/if}}>{{localize "AGONE.EclipsisteDetail"}}</option>
             <option value="obscurantiste" {{#if (eq system.typeMage "obscurantiste")}}selected{{/if}}>{{localize "AGONE.ObscurantisteDetail"}}</option>
@@ -265,106 +265,106 @@
       <div class="carac-row{{#if caracBelowMin.agilite}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.agilite}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="agilite"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Agilite"}}'>{{localize "AGONE.Attribut.Agilite"}}</button>
-        <input type="number" data-field="system.agilite.score" data-raw-input="agilite" value="{{rawCaracVal.agilite}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Agilite'}}" type="number" data-field="system.agilite.score" data-raw-input="agilite" value="{{rawCaracVal.agilite}}" class="stat-num"
                {{#if caracBelowMin.agilite}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{agiliteEffectif}}</span>
-        {{#if reserveCarac.agilite}}<span class="reserve-badge" data-tooltip="{{reserveCarac.agilite.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.agilite.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.agilite}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.agilite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.agilite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.agilite 0)}}+{{/if}}{{bonusRacialCarac.agilite}}</span>{{/if}}
-        {{#if bonusAvantageCarac.agilite}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.agilite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.agilite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.agilite 0)}}+{{/if}}{{bonusAvantageCarac.agilite}}</span>{{/if}}
-        {{#if malusArmureAgi}}<span class="racial-bonus-badge racial-neg" data-tooltip='{{localize "AGONE.MalusAgi"}} ({{system.armure.nom}})'>{{malusArmureAgi}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.agilite.exp" value="{{system.agilite.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.agilite}}<span class="reserve-badge" data-tooltip="{{reserveCarac.agilite.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.agilite.tooltip}} : {{reserveCarac.agilite.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.agilite.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.agilite}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.agilite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.agilite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.agilite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.agilite 0)}}+{{/if}}{{bonusRacialCarac.agilite}}">{{#if (gt bonusRacialCarac.agilite 0)}}+{{/if}}{{bonusRacialCarac.agilite}}</span>{{/if}}
+        {{#if bonusAvantageCarac.agilite}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.agilite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.agilite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.agilite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.agilite 0)}}+{{/if}}{{bonusAvantageCarac.agilite}}'>{{#if (gt bonusAvantageCarac.agilite 0)}}+{{/if}}{{bonusAvantageCarac.agilite}}</span>{{/if}}
+        {{#if malusArmureAgi}}<span class="racial-bonus-badge racial-neg" data-tooltip='{{localize "AGONE.MalusAgi"}} ({{system.armure.nom}})' tabindex="0" role="img" aria-label='{{localize "AGONE.MalusAgi"}} ({{system.armure.nom}}) : {{malusArmureAgi}}'>{{malusArmureAgi}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Agilite'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.agilite.exp" value="{{system.agilite.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.agilite}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.agilite}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.agilite}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.agilite}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="agilite" data-cout="{{xpCout.agilite}}" data-crea-cout="{{creaCout.agilite}}"
                 data-tooltip='{{#if achatCarac.agilite.raison}}{{achatCarac.agilite.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.agilite}}){{/if}}'
                 {{#if achatCarac.agilite.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.agilite}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.agilite}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="agilite"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.agilite.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.agilite}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.agilite}}
         </button>{{/if}}
       </div>
       {{!-- Force (Corps) --}}
       <div class="carac-row{{#if caracBelowMin.force}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.force}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="force"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Force"}}'>{{localize "AGONE.Attribut.Force"}}</button>
-        <input type="number" data-field="system.force.score" data-raw-input="force" value="{{rawCaracVal.force}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Force'}}" type="number" data-field="system.force.score" data-raw-input="force" value="{{rawCaracVal.force}}" class="stat-num"
                {{#if caracBelowMin.force}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.force.score}}</span>
-        {{#if reserveCarac.force}}<span class="reserve-badge" data-tooltip="{{reserveCarac.force.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.force.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.force}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.force 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.force 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.force 0)}}+{{/if}}{{bonusRacialCarac.force}}</span>{{/if}}
-        {{#if bonusAvantageCarac.force}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.force 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.force 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.force 0)}}+{{/if}}{{bonusAvantageCarac.force}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.force.exp" value="{{system.force.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.force}}<span class="reserve-badge" data-tooltip="{{reserveCarac.force.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.force.tooltip}} : {{reserveCarac.force.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.force.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.force}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.force 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.force 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.force 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.force 0)}}+{{/if}}{{bonusRacialCarac.force}}">{{#if (gt bonusRacialCarac.force 0)}}+{{/if}}{{bonusRacialCarac.force}}</span>{{/if}}
+        {{#if bonusAvantageCarac.force}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.force 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.force 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.force 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.force 0)}}+{{/if}}{{bonusAvantageCarac.force}}'>{{#if (gt bonusAvantageCarac.force 0)}}+{{/if}}{{bonusAvantageCarac.force}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Force'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.force.exp" value="{{system.force.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.force}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.force}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.force}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.force}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="force" data-cout="{{xpCout.force}}" data-crea-cout="{{creaCout.force}}"
                 data-tooltip='{{#if achatCarac.force.raison}}{{achatCarac.force.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.force}}){{/if}}'
                 {{#if achatCarac.force.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.force}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.force}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="force"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.force.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.force}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.force}}
         </button>{{/if}}
       </div>
       {{!-- Perception (Corps) --}}
       <div class="carac-row{{#if caracBelowMin.perception}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.perception}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="perception"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Perception"}}'>{{localize "AGONE.Attribut.Perception"}}</button>
-        <input type="number" data-field="system.perception.score" data-raw-input="perception" value="{{rawCaracVal.perception}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Perception'}}" type="number" data-field="system.perception.score" data-raw-input="perception" value="{{rawCaracVal.perception}}" class="stat-num"
                {{#if caracBelowMin.perception}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{perceptionEffectif}}</span>
-        {{#if reserveCarac.perception}}<span class="reserve-badge" data-tooltip="{{reserveCarac.perception.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.perception.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.perception}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.perception 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.perception 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.perception 0)}}+{{/if}}{{bonusRacialCarac.perception}}</span>{{/if}}
-        {{#if bonusAvantageCarac.perception}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.perception 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.perception 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.perception 0)}}+{{/if}}{{bonusAvantageCarac.perception}}</span>{{/if}}
-        {{#if malusArmurePer}}<span class="racial-bonus-badge racial-neg" data-tooltip='{{localize "AGONE.MalusPer"}} ({{system.armure.nom}})'>{{malusArmurePer}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.perception.exp" value="{{system.perception.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.perception}}<span class="reserve-badge" data-tooltip="{{reserveCarac.perception.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.perception.tooltip}} : {{reserveCarac.perception.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.perception.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.perception}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.perception 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.perception 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.perception 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.perception 0)}}+{{/if}}{{bonusRacialCarac.perception}}">{{#if (gt bonusRacialCarac.perception 0)}}+{{/if}}{{bonusRacialCarac.perception}}</span>{{/if}}
+        {{#if bonusAvantageCarac.perception}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.perception 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.perception 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.perception 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.perception 0)}}+{{/if}}{{bonusAvantageCarac.perception}}'>{{#if (gt bonusAvantageCarac.perception 0)}}+{{/if}}{{bonusAvantageCarac.perception}}</span>{{/if}}
+        {{#if malusArmurePer}}<span class="racial-bonus-badge racial-neg" data-tooltip='{{localize "AGONE.MalusPer"}} ({{system.armure.nom}})' tabindex="0" role="img" aria-label='{{localize "AGONE.MalusPer"}} ({{system.armure.nom}}) : {{malusArmurePer}}'>{{malusArmurePer}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Perception'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.perception.exp" value="{{system.perception.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.perception}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.perception}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.perception}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.perception}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="perception" data-cout="{{xpCout.perception}}" data-crea-cout="{{creaCout.perception}}"
                 data-tooltip='{{#if achatCarac.perception.raison}}{{achatCarac.perception.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.perception}}){{/if}}'
                 {{#if achatCarac.perception.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.perception}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.perception}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="perception"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.perception.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.perception}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.perception}}
         </button>{{/if}}
       </div>
       {{!-- Résistance (Corps) --}}
       <div class="carac-row{{#if caracBelowMin.resistance}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.resistance}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="resistance"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Resistance"}}'>{{localize "AGONE.Attribut.Resistance"}}</button>
-        <input type="number" data-field="system.resistance.score" data-raw-input="resistance" value="{{rawCaracVal.resistance}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Resistance'}}" type="number" data-field="system.resistance.score" data-raw-input="resistance" value="{{rawCaracVal.resistance}}" class="stat-num"
                {{#if caracBelowMin.resistance}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.resistance.score}}</span>
-        {{#if reserveCarac.resistance}}<span class="reserve-badge" data-tooltip="{{reserveCarac.resistance.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.resistance.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.resistance}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.resistance 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.resistance 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.resistance 0)}}+{{/if}}{{bonusRacialCarac.resistance}}</span>{{/if}}
-        {{#if bonusAvantageCarac.resistance}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.resistance 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.resistance 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.resistance 0)}}+{{/if}}{{bonusAvantageCarac.resistance}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.resistance.exp" value="{{system.resistance.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.resistance}}<span class="reserve-badge" data-tooltip="{{reserveCarac.resistance.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.resistance.tooltip}} : {{reserveCarac.resistance.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.resistance.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.resistance}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.resistance 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.resistance 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.resistance 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.resistance 0)}}+{{/if}}{{bonusRacialCarac.resistance}}">{{#if (gt bonusRacialCarac.resistance 0)}}+{{/if}}{{bonusRacialCarac.resistance}}</span>{{/if}}
+        {{#if bonusAvantageCarac.resistance}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.resistance 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.resistance 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.resistance 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.resistance 0)}}+{{/if}}{{bonusAvantageCarac.resistance}}'>{{#if (gt bonusAvantageCarac.resistance 0)}}+{{/if}}{{bonusAvantageCarac.resistance}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Resistance'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.resistance.exp" value="{{system.resistance.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.resistance}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.resistance}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.resistance}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.resistance}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="resistance" data-cout="{{xpCout.resistance}}" data-crea-cout="{{creaCout.resistance}}"
                 data-tooltip='{{#if achatCarac.resistance.raison}}{{achatCarac.resistance.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.resistance}}){{/if}}'
                 {{#if achatCarac.resistance.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.resistance}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.resistance}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="resistance"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.resistance.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.resistance}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.resistance}}
         </button>{{/if}}
       </div>
       </div>{{!-- /carac-aspect-group Corps --}}
@@ -375,52 +375,52 @@
       <div class="carac-row{{#if caracBelowMin.intelligence}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.intelligence}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="intelligence"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Intelligence"}}'>{{localize "AGONE.Attribut.Intelligence"}}</button>
-        <input type="number" data-field="system.intelligence.score" data-raw-input="intelligence" value="{{rawCaracVal.intelligence}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Intelligence'}}" type="number" data-field="system.intelligence.score" data-raw-input="intelligence" value="{{rawCaracVal.intelligence}}" class="stat-num"
                {{#if caracBelowMin.intelligence}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.intelligence.score}}</span>
-        {{#if reserveCarac.intelligence}}<span class="reserve-badge" data-tooltip="{{reserveCarac.intelligence.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.intelligence.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.intelligence}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.intelligence 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.intelligence 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.intelligence 0)}}+{{/if}}{{bonusRacialCarac.intelligence}}</span>{{/if}}
-        {{#if bonusAvantageCarac.intelligence}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.intelligence 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.intelligence 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.intelligence 0)}}+{{/if}}{{bonusAvantageCarac.intelligence}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.intelligence.exp" value="{{system.intelligence.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.intelligence}}<span class="reserve-badge" data-tooltip="{{reserveCarac.intelligence.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.intelligence.tooltip}} : {{reserveCarac.intelligence.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.intelligence.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.intelligence}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.intelligence 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.intelligence 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.intelligence 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.intelligence 0)}}+{{/if}}{{bonusRacialCarac.intelligence}}">{{#if (gt bonusRacialCarac.intelligence 0)}}+{{/if}}{{bonusRacialCarac.intelligence}}</span>{{/if}}
+        {{#if bonusAvantageCarac.intelligence}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.intelligence 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.intelligence 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.intelligence 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.intelligence 0)}}+{{/if}}{{bonusAvantageCarac.intelligence}}'>{{#if (gt bonusAvantageCarac.intelligence 0)}}+{{/if}}{{bonusAvantageCarac.intelligence}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Intelligence'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.intelligence.exp" value="{{system.intelligence.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.intelligence}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.intelligence}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.intelligence}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.intelligence}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="intelligence" data-cout="{{xpCout.intelligence}}" data-crea-cout="{{creaCout.intelligence}}"
                 data-tooltip='{{#if achatCarac.intelligence.raison}}{{achatCarac.intelligence.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.intelligence}}){{/if}}'
                 {{#if achatCarac.intelligence.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.intelligence}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.intelligence}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="intelligence"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.intelligence.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.intelligence}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.intelligence}}
         </button>{{/if}}
       </div>
       {{!-- Volonté (Esprit) --}}
       <div class="carac-row{{#if caracBelowMin.volonte}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.volonte}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="volonte"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Volonte"}}'>{{localize "AGONE.Attribut.Volonte"}}</button>
-        <input type="number" data-field="system.volonte.score" data-raw-input="volonte" value="{{rawCaracVal.volonte}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Volonte'}}" type="number" data-field="system.volonte.score" data-raw-input="volonte" value="{{rawCaracVal.volonte}}" class="stat-num"
                {{#if caracBelowMin.volonte}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.volonte.score}}</span>
-        {{#if reserveCarac.volonte}}<span class="reserve-badge" data-tooltip="{{reserveCarac.volonte.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.volonte.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.volonte}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.volonte 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.volonte 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.volonte 0)}}+{{/if}}{{bonusRacialCarac.volonte}}</span>{{/if}}
-        {{#if bonusAvantageCarac.volonte}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.volonte 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.volonte 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.volonte 0)}}+{{/if}}{{bonusAvantageCarac.volonte}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.volonte.exp" value="{{system.volonte.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.volonte}}<span class="reserve-badge" data-tooltip="{{reserveCarac.volonte.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.volonte.tooltip}} : {{reserveCarac.volonte.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.volonte.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.volonte}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.volonte 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.volonte 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.volonte 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.volonte 0)}}+{{/if}}{{bonusRacialCarac.volonte}}">{{#if (gt bonusRacialCarac.volonte 0)}}+{{/if}}{{bonusRacialCarac.volonte}}</span>{{/if}}
+        {{#if bonusAvantageCarac.volonte}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.volonte 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.volonte 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.volonte 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.volonte 0)}}+{{/if}}{{bonusAvantageCarac.volonte}}'>{{#if (gt bonusAvantageCarac.volonte 0)}}+{{/if}}{{bonusAvantageCarac.volonte}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Volonte'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.volonte.exp" value="{{system.volonte.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.volonte}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.volonte}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.volonte}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.volonte}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="volonte" data-cout="{{xpCout.volonte}}" data-crea-cout="{{creaCout.volonte}}"
                 data-tooltip='{{#if achatCarac.volonte.raison}}{{achatCarac.volonte.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.volonte}}){{/if}}'
                 {{#if achatCarac.volonte.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.volonte}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.volonte}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="volonte"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.volonte.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.volonte}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.volonte}}
         </button>{{/if}}
       </div>
       </div>{{!-- /carac-aspect-group Esprit --}}
@@ -431,52 +431,52 @@
       <div class="carac-row{{#if caracBelowMin.charisma}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.charisma}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="charisma"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Charisma"}}'>{{localize "AGONE.Attribut.Charisma"}}</button>
-        <input type="number" data-field="system.charisma.score" data-raw-input="charisma" value="{{rawCaracVal.charisma}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Charisma'}}" type="number" data-field="system.charisma.score" data-raw-input="charisma" value="{{rawCaracVal.charisma}}" class="stat-num"
                {{#if caracBelowMin.charisma}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.charisma.score}}</span>
-        {{#if reserveCarac.charisma}}<span class="reserve-badge" data-tooltip="{{reserveCarac.charisma.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.charisma.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.charisma}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.charisma 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.charisma 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.charisma 0)}}+{{/if}}{{bonusRacialCarac.charisma}}</span>{{/if}}
-        {{#if bonusAvantageCarac.charisma}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.charisma 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.charisma 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.charisma 0)}}+{{/if}}{{bonusAvantageCarac.charisma}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.charisma.exp" value="{{system.charisma.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.charisma}}<span class="reserve-badge" data-tooltip="{{reserveCarac.charisma.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.charisma.tooltip}} : {{reserveCarac.charisma.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.charisma.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.charisma}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.charisma 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.charisma 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.charisma 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.charisma 0)}}+{{/if}}{{bonusRacialCarac.charisma}}">{{#if (gt bonusRacialCarac.charisma 0)}}+{{/if}}{{bonusRacialCarac.charisma}}</span>{{/if}}
+        {{#if bonusAvantageCarac.charisma}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.charisma 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.charisma 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.charisma 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.charisma 0)}}+{{/if}}{{bonusAvantageCarac.charisma}}'>{{#if (gt bonusAvantageCarac.charisma 0)}}+{{/if}}{{bonusAvantageCarac.charisma}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Charisma'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.charisma.exp" value="{{system.charisma.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.charisma}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.charisma}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.charisma}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.charisma}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="charisma" data-cout="{{xpCout.charisma}}" data-crea-cout="{{creaCout.charisma}}"
                 data-tooltip='{{#if achatCarac.charisma.raison}}{{achatCarac.charisma.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.charisma}}){{/if}}'
                 {{#if achatCarac.charisma.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.charisma}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.charisma}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="charisma"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.charisma.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.charisma}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.charisma}}
         </button>{{/if}}
       </div>
       {{!-- Créativité (Âme) --}}
       <div class="carac-row{{#if caracBelowMin.creativite}} carac-min-requis{{/if}}{{#if caracAtMaxCreation.creativite}} carac-at-max{{/if}}">
         <button type="button" class="roll-btn stat-label" data-action="rollAttribut" data-carac="creativite"
                 data-tooltip='{{localize "AGONE.JeterDe"}} {{localize "AGONE.Attribut.Creativite"}}'>{{localize "AGONE.Attribut.Creativite"}}</button>
-        <input type="number" data-field="system.creativite.score" data-raw-input="creativite" value="{{rawCaracVal.creativite}}" class="stat-num"
+        <input aria-label="{{localize 'AGONE.Attribut.Creativite'}}" type="number" data-field="system.creativite.score" data-raw-input="creativite" value="{{rawCaracVal.creativite}}" class="stat-num"
                {{#if caracBelowMin.creativite}}data-tooltip='{{localize "AGONE.MinRacialRequis"}}'{{/if}} />
         <span class="derived-val carac-total-val">{{system.creativite.score}}</span>
-        {{#if reserveCarac.creativite}}<span class="reserve-badge" data-tooltip="{{reserveCarac.creativite.tooltip}}"><i class="fas fa-piggy-bank"></i> {{reserveCarac.creativite.valeur}}</span>{{/if}}
-        {{#if bonusRacialCarac.creativite}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.creativite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.creativite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}">{{#if (gt bonusRacialCarac.creativite 0)}}+{{/if}}{{bonusRacialCarac.creativite}}</span>{{/if}}
-        {{#if bonusAvantageCarac.creativite}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.creativite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.creativite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}'>{{#if (gt bonusAvantageCarac.creativite 0)}}+{{/if}}{{bonusAvantageCarac.creativite}}</span>{{/if}}
-        {{#if showLevelUpAspect}}<input type="number" name="system.creativite.exp" value="{{system.creativite.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
+        {{#if reserveCarac.creativite}}<span class="reserve-badge" data-tooltip="{{reserveCarac.creativite.tooltip}}" tabindex="0" role="img" aria-label="{{reserveCarac.creativite.tooltip}} : {{reserveCarac.creativite.valeur}}"><i class="fas fa-piggy-bank" aria-hidden="true"></i> {{reserveCarac.creativite.valeur}}</span>{{/if}}
+        {{#if bonusRacialCarac.creativite}}<span class="racial-bonus-badge {{#if (gt bonusRacialCarac.creativite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip="{{#if (lt bonusRacialCarac.creativite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}}" tabindex="0" role="img" aria-label="{{#if (lt bonusRacialCarac.creativite 0)}}{{localize "AGONE.MalusRacialPeuple"}}{{else}}{{localize "AGONE.BonusRacialPeuple"}}{{/if}} {{system.peuple}} : {{#if (gt bonusRacialCarac.creativite 0)}}+{{/if}}{{bonusRacialCarac.creativite}}">{{#if (gt bonusRacialCarac.creativite 0)}}+{{/if}}{{bonusRacialCarac.creativite}}</span>{{/if}}
+        {{#if bonusAvantageCarac.creativite}}<span class="racial-bonus-badge {{#if (gt bonusAvantageCarac.creativite 0)}}racial-pos{{else}}racial-neg{{/if}}" data-tooltip='{{#if (lt bonusAvantageCarac.creativite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}}' tabindex="0" role="img" aria-label='{{#if (lt bonusAvantageCarac.creativite 0)}}{{localize "AGONE.MalusAvantage"}}{{else}}{{localize "AGONE.BonusAvantage"}}{{/if}} : {{#if (gt bonusAvantageCarac.creativite 0)}}+{{/if}}{{bonusAvantageCarac.creativite}}'>{{#if (gt bonusAvantageCarac.creativite 0)}}+{{/if}}{{bonusAvantageCarac.creativite}}</span>{{/if}}
+        {{#if showLevelUpAspect}}<input aria-label="{{localize 'AGONE.Attribut.Creativite'}} ({{localize 'AGONE.Exp'}})" type="number" name="system.creativite.exp" value="{{system.creativite.exp}}" class="stat-num exp" data-tooltip='{{localize "AGONE.Exp"}}' />{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMax.creativite}}<span class="carac-max-label" data-tooltip='{{localize "AGONE.MaximumRacial"}}'>{{localize "AGONE.MaxLabel"}} {{caracEffectiveMax.creativite}}</span>{{/if}}{{/if}}
         {{#if modeCreation}}{{#if caracEffectiveMin.creativite}}<span class="carac-min-label" data-tooltip='{{localize "AGONE.MinimumRacial"}}'>{{localize "AGONE.MinLabel"}} {{caracEffectiveMin.creativite}}</span>{{/if}}{{/if}}
         {{#if showLevelUp}}<button type="button" class="levelup-btn {{levelupClass}}" data-action="levelUp" data-unite="{{coutUnite}}"
                 data-type="carac" data-key="creativite" data-cout="{{xpCout.creativite}}" data-crea-cout="{{creaCout.creativite}}"
                 data-tooltip='{{#if achatCarac.creativite.raison}}{{achatCarac.creativite.raison}}{{else}}{{localize "AGONE.MonterNiveau"}} ({{coutAffiche.creativite}}){{/if}}'
                 {{#if achatCarac.creativite.disabled}}disabled{{/if}}>
-          <i class="fas fa-arrow-up"></i> {{coutAffiche.creativite}}
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> {{coutAffiche.creativite}}
         </button>
         <button type="button" class="leveldown-btn" data-action="levelDown"
                 data-type="carac" data-key="creativite"
                 data-tooltip='{{localize "AGONE.RetrograderNiveau"}}'
                 {{#unless system.creativite.score}}disabled{{/unless}}>
-          <i class="fas fa-arrow-down"></i> {{coutAfficheDown.creativite}}
+          <i class="fas fa-arrow-down" aria-hidden="true"></i> {{coutAfficheDown.creativite}}
         </button>{{/if}}
       </div>
       </div>{{!-- /carac-aspect-group Âme --}}

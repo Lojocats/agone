@@ -68,7 +68,7 @@
     <table class="avb-table">
       <thead>
         <tr>
-          <th class="avb-col-toggle"><button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i class="fas fa-angles-down"></i></button></th>
+          <th class="avb-col-toggle"><button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i aria-hidden="true" class="fas fa-angles-down"></i></button></th>
           <th class="avb-col-name">{{localize "AGONE.Nom"}}</th>
           <th class="avb-col-section">{{localize "AGONE.Categorie"}}</th>
           <th class="avb-col-type">{{localize "AGONE.Type"}}</th>
@@ -79,7 +79,7 @@
       <tbody>
         {{#each items as |item|}}
         <tr class="avb-row avb-row-{{item.type}} {{#if item.hasInActor}}avb-has-item{{/if}}" data-av-idx="{{item.idx}}">
-          <td class="desc-col">{{#if item.description}}<button type="button" class="desc-bascule" data-desc="{{item.idx}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{/if}}</td>
+          <td class="desc-col">{{#if item.description}}<button type="button" class="desc-bascule" data-desc="{{item.idx}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i aria-hidden="true" class="fas fa-chevron-right"></i></button>{{/if}}</td>
           <td class="avb-name">{{item.name}}</td>
           <td class="avb-section">
             <span class="avb-section-badge avb-sect-{{item.section}}">{{item.sectionLabel}}</span>
@@ -100,10 +100,10 @@
           </td>
           <td class="avb-action">
             {{#if item.hasInActor}}
-            <i class="fas fa-check avb-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
+            <i role="img" aria-label='{{localize "AGONE.Browser.DejaPosse"}}' class="fas fa-check avb-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
             {{else}}
             <button type="button" class="avb-add-btn btn-icon" data-action="addAvantage" data-tooltip='{{localize "AGONE.Browser.AjouterPersonnage"}}' aria-label='{{localize "AGONE.Browser.AjouterPersonnage"}}'>
-              <i class="fas fa-plus"></i>
+              <i aria-hidden="true" class="fas fa-plus"></i>
             </button>
             {{/if}}
           </td>

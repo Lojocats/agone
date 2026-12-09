@@ -39,6 +39,90 @@ export function fichesBatch({ describe, it, assert, before, after }) {
         }
       });
 
+      it("accessibilité : tablist / tab / tabpanel et tabindex itinérant (un seul onglet à 0)", () => {
+        const racine = sheet.element;
+        assert.ok(racine.querySelector("nav.sheet-tabs")?.getAttribute("role") === "tablist", "nav.sheet-tabs role=tablist");
+        const onglets = [...racine.querySelectorAll(".sheet-tabs .item[data-tab]")];
+        for (const el of onglets) assert.equal(el.getAttribute("role"), "tab", el.dataset.tab);
+        for (const el of racine.querySelectorAll(".tab[data-tab]")) assert.equal(el.getAttribute("role"), "tabpanel", el.dataset.tab);
+        onglets[0].click();
+        assert.equal(onglets.filter(el => el.getAttribute("aria-selected") === "true").length, 1, "un seul aria-selected=true");
+        for (const el of onglets) {
+          assert.equal(el.getAttribute("tabindex"), el.getAttribute("aria-selected") === "true" ? "0" : "-1", el.dataset.tab);
+        }
+      });
+
+      it("accessibilité : flèches, Début, Fin et Entrée naviguent entre les onglets visibles", () => {
+        const racine = sheet.element;
+        const visibles = () => [...racine.querySelectorAll(".sheet-tabs .item[data-tab]")]
+          .filter(el => !el.classList.contains("tab-hidden") && el.getClientRects().length > 0);
+        const touche = (el, key) => el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+        const verifie = (el, msg) => {
+          assert.ok(el.classList.contains("active"), `${msg} : classe active`);
+          assert.equal(el.getAttribute("aria-selected"), "true", `${msg} : aria-selected`);
+          assert.ok(racine.querySelector(`.tab[data-tab="${el.dataset.tab}"]`).classList.contains("active"), `${msg} : panneau`);
+          assert.equal(document.activeElement, el, `${msg} : focus`);
+        };
+        const liste = visibles();
+        assert.isAbove(liste.length, 1, "plusieurs onglets visibles");
+        liste[0].click();
+        touche(liste[0], "ArrowRight");
+        verifie(liste[1], "ArrowRight");
+        touche(liste[1], "End");
+        verifie(liste.at(-1), "End");
+        touche(liste.at(-1), "Home");
+        verifie(liste[0], "Home");
+        liste[1].focus();
+        touche(liste[1], "Enter");
+        assert.ok(liste[1].classList.contains("active"), "Entrée active l'onglet");
+        assert.ok(racine.querySelector(`.tab[data-tab="${liste[1].dataset.tab}"]`).classList.contains("active"));
+      });
+
+      it("accessibilité : un onglet masqué (.tab-hidden) est sauté par ArrowRight", () => {
+        const racine = sheet.element;
+        const tous = [...racine.querySelectorAll(".sheet-tabs .item[data-tab]")]
+          .filter(el => !el.classList.contains("tab-hidden") && el.getClientRects().length > 0);
+        if (tous.length < 3) return;
+        const [a, b, c] = tous;
+        a.click();
+        b.classList.add("tab-hidden");
+        try {
+          a.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+          assert.equal(document.activeElement, c, "l'onglet masqué est sauté");
+          assert.ok(c.classList.contains("active"), "l'onglet suivant est actif");
+        } finally { b.classList.remove("tab-hidden"); }
+      });
+
+      it("accessibilité : Espace active un onglet", () => {
+        const onglets = [...sheet.element.querySelectorAll(".sheet-tabs .item[data-tab]")];
+        const cible = onglets.at(-1);
+        onglets[0].click();
+        cible.focus();
+        const evt = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
+        cible.dispatchEvent(evt);
+        assert.ok(evt.defaultPrevented, "Espace géré (pas de défilement)");
+        assert.ok(cible.classList.contains("active"), "Espace active l'onglet");
+      });
+
+      it("accessibilité : le focus clavier d'un onglet survit à un nouveau rendu", async () => {
+        const onglets = [...sheet.element.querySelectorAll(".sheet-tabs .item[data-tab]")];
+        const cible = onglets.at(-1);
+        cible.click();
+        cible.focus();
+        const tab = cible.dataset.tab;
+        await sheet.render();
+        await attendre(() => document.activeElement?.matches?.(`.sheet-tabs .item[data-tab="${tab}"]`), "focus restauré sur l'onglet");
+        assert.equal(document.activeElement?.dataset.tab, tab);
+      });
+
+      it("accessibilité : l'image de profil est un bouton clavier avec alt", () => {
+        const img = sheet.element.querySelector(".profile-img");
+        assert.ok(img, ".profile-img présent");
+        assert.equal(img.getAttribute("role"), "button");
+        assert.equal(img.getAttribute("tabindex"), "0");
+        assert.ok(img.getAttribute("alt")?.trim(), "alt non vide");
+      });
+
       it("l'onglet actif est conservé après un nouveau rendu", async () => {
         const liens = [...sheet.element.querySelectorAll(".sheet-tabs .item[data-tab]")];
         const dernier = liens.at(-1);
@@ -832,6 +916,7 @@ export function fichesBatch({ describe, it, assert, before, after }) {
     before(async () => {
       item = await tests.item({ name: "Épée de test", type: "arme" });
       sheet = await ouvrir(item.sheet);
+      sheet._confirmerSuppression = async () => true; // confirmation automatique (sinon le dialogue bloque)
     });
     after(async () => { await sheet?.close({ animate: false }); });
 

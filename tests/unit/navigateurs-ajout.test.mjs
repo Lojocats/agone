@@ -72,7 +72,7 @@ describe("Calendrier — icônes de météo et de lune", () => {
   test("les templates du calendrier rendent ces icônes dans un <i>", () => {
     for (const f of ["templates/apps/calendrier.hbs", "templates/apps/calendrier-widget.hbs"]) {
       const src = readFileSync(fichier(f), "utf8");
-      assert.match(src, /<i class="\{\{moonPhase\.icon\}\}"><\/i>/, f);
+      assert.match(src, /<i class="\{\{moonPhase\.icon\}\}"( aria-hidden="true")?><\/i>/, f);
       assert.match(src, /<i class="\{\{meteoIcon\}\}"><\/i>/, f);
       assert.doesNotMatch(src, />\s*\{\{(moonPhase\.icon|meteoIcon|m\.icon|j\.lune)\}\}/, `${f} : icône rendue en texte`);
     }

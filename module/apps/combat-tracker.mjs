@@ -1,5 +1,6 @@
 import { pointsDeVie, libelleSante, couleurSante } from "../helpers/sante.mjs";
 import { concerneCombat } from "../helpers/suivi-combat.mjs";
+import { activerClavier } from "../helpers/dom.mjs";
 
 /** Saisies directes du tracker (initiative, points de vie). */
 const SAISIES = ".ct-init-input, .ct-pdv-input";
@@ -172,8 +173,17 @@ export class AgoreCombatTracker extends foundry.applications.api.HandlebarsAppli
     }
   }
 
+  _onClose(options) {
+    this._clavierSignal?.abort();
+    return super._onClose(options);
+  }
+
   _onRender(context, options) {
     super._onRender(context, options);
+    // Entrée / Espace sur le portrait et le nom (rôle bouton)
+    this._clavierSignal?.abort();
+    this._clavierSignal = new AbortController();
+    activerClavier(this.element, this._clavierSignal.signal);
     // Amener le combattant actif à l'écran quand le tour change (sans contrarier le défilement du MJ)
     const actif = this.element.querySelector(".ct-active");
     const actifId = actif?.dataset.combatantId ?? null;

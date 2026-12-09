@@ -370,7 +370,7 @@
 .agone .danseur-pastille i { font-size: 10px; opacity: 0.75; }
 .agone .danseur-pot-emp {
   font-weight: 600;
-  color: var(--agone-gold);
+  color: var(--agone-txt-or, #7a5a00);
   border-left: 1px solid rgba(var(--agone-brun-rgb), 0.25);
   padding-left: 4px;
 }
@@ -738,7 +738,7 @@
 .agone .desc-bascule:focus-visible,
 .agone .desc-bascule-tout:focus-visible,
 .agone .desc-bascule[aria-expanded="true"] {
-  color: var(--agone-gold);
+  color: var(--agone-txt-or, #7a5a00);
   background: rgba(var(--agone-or-rgb), 0.12);
 }
 .agone .desc-bascule-vide { display: inline-block; width: 16px; flex: 0 0 16px; }

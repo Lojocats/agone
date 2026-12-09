@@ -1,9 +1,9 @@
 <form class="agone sheet item danseur-sheet" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" width="36" height="36">
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" width="36" height="36">
     <div class="header-fields">
       <h1 class="charname">
-        <input name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomDanseur"}}'>
+        <input aria-label='{{localize "AGONE.NomDanseur"}}' name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.NomDanseur"}}'>
       </h1>
     </div>
   </header>
@@ -13,7 +13,7 @@
     <!-- Budget de points de création -->
     <div class="danseur-pts-creation">
       <label>{{localize "AGONE.DanseurPtsCreationMax"}}</label>
-      <input type="number" name="system.ptsCreationMax" value="{{system.ptsCreationMax}}" min="1" class="pts-creation-input">
+      <input aria-label='{{localize "AGONE.DanseurPtsCreationMax"}}' type="number" name="system.ptsCreationMax" value="{{system.ptsCreationMax}}" min="1" class="pts-creation-input">
       <span class="pts-derivee">
         {{localize "AGONE.DanseurDepenses"}} : {{system.ptsCreationDepense}} ·
         {{localize "AGONE.DanseurRestants"}} : <strong class="{{#if (lt system.ptsCreationRestants 0)}}pts-deficit{{/if}}">{{system.ptsCreationRestants}}</strong>
@@ -36,36 +36,36 @@
         <!-- Mémoire -->
         <tr>
           <td><strong>{{localize "AGONE.MemoreDanseur"}}</strong></td>
-          <td><input type="number" name="system.memoireNiveau" value="{{system.memoireNiveau}}" min="1" max="7" class="stat-niv-input"></td>
+          <td><input aria-label='{{localize "AGONE.MemoreDanseur"}} {{localize "AGONE.DanseurNivSuffix"}}' type="number" name="system.memoireNiveau" value="{{system.memoireNiveau}}" min="1" max="7" class="stat-niv-input"></td>
           <td class="derived-base"></td>
-          <td><input type="number" name="system.memoireBonus" value="{{system.memoireBonus}}" class="stat-bonus-input"></td>
+          <td><input aria-label='{{localize "AGONE.MemoreDanseur"}} {{localize "AGONE.DanseurBonus"}}' type="number" name="system.memoireBonus" value="{{system.memoireBonus}}" class="stat-bonus-input"></td>
           <td class="derived-total">{{system.memoireMax}}</td>
-          <td><input type="number" name="system.memoireActuelle" value="{{system.memoireActuelle}}" min="0" class="stat-curr-input"></td>
+          <td><input aria-label='{{localize "AGONE.MemoreDanseur"}} {{localize "AGONE.DanseurCourante"}}' type="number" name="system.memoireActuelle" value="{{system.memoireActuelle}}" min="0" class="stat-curr-input"></td>
         </tr>
         <!-- Endurance -->
         <tr>
           <td><strong>{{localize "AGONE.EnduranceDanseur"}}</strong></td>
-          <td><input type="number" name="system.enduranceNiveau" value="{{system.enduranceNiveau}}" min="1" max="7" class="stat-niv-input"></td>
+          <td><input aria-label='{{localize "AGONE.EnduranceDanseur"}} {{localize "AGONE.DanseurNivSuffix"}}' type="number" name="system.enduranceNiveau" value="{{system.enduranceNiveau}}" min="1" max="7" class="stat-niv-input"></td>
           <td class="derived-base"></td>
-          <td><input type="number" name="system.enduranceBonus" value="{{system.enduranceBonus}}" class="stat-bonus-input"></td>
+          <td><input aria-label='{{localize "AGONE.EnduranceDanseur"}} {{localize "AGONE.DanseurBonus"}}' type="number" name="system.enduranceBonus" value="{{system.enduranceBonus}}" class="stat-bonus-input"></td>
           <td class="derived-total">{{system.enduranceMax}}</td>
-          <td><input type="number" name="system.enduranceActuelle" value="{{system.enduranceActuelle}}" min="0" class="stat-curr-input"></td>
+          <td><input aria-label='{{localize "AGONE.EnduranceDanseur"}} {{localize "AGONE.DanseurCourante"}}' type="number" name="system.enduranceActuelle" value="{{system.enduranceActuelle}}" min="0" class="stat-curr-input"></td>
         </tr>
         <!-- Bonus d'Emprise -->
         <tr>
           <td><strong>{{localize "AGONE.BonusEmprise"}}</strong></td>
-          <td><input type="number" name="system.empriseNiveau" value="{{system.empriseNiveau}}" min="1" max="7" class="stat-niv-input"></td>
+          <td><input aria-label='{{localize "AGONE.BonusEmprise"}} {{localize "AGONE.DanseurNivSuffix"}}' type="number" name="system.empriseNiveau" value="{{system.empriseNiveau}}" min="1" max="7" class="stat-niv-input"></td>
           <td class="derived-base"></td>
-          <td><input type="number" name="system.empriseBonus" value="{{system.empriseBonus}}" class="stat-bonus-input"></td>
+          <td><input aria-label='{{localize "AGONE.BonusEmprise"}} {{localize "AGONE.DanseurBonus"}}' type="number" name="system.empriseBonus" value="{{system.empriseBonus}}" class="stat-bonus-input"></td>
           <td class="derived-total">+{{system.bonusEmprise}}</td>
           <td>—</td>
         </tr>
         <!-- Empathie -->
         <tr>
           <td><strong>{{localize "AGONE.EmpathieDanseur"}}</strong></td>
-          <td><input type="number" name="system.empathieNiveau" value="{{system.empathieNiveau}}" min="1" max="7" class="stat-niv-input"></td>
+          <td><input aria-label='{{localize "AGONE.EmpathieDanseur"}} {{localize "AGONE.DanseurNivSuffix"}}' type="number" name="system.empathieNiveau" value="{{system.empathieNiveau}}" min="1" max="7" class="stat-niv-input"></td>
           <td class="derived-base"></td>
-          <td><input type="number" name="system.empathieBonus" value="{{system.empathieBonus}}" class="stat-bonus-input"></td>
+          <td><input aria-label='{{localize "AGONE.EmpathieDanseur"}} {{localize "AGONE.DanseurBonus"}}' type="number" name="system.empathieBonus" value="{{system.empathieBonus}}" class="stat-bonus-input"></td>
           <td class="derived-total">{{system.empathie}}</td>
           <td>—</td>
         </tr>
@@ -82,11 +82,11 @@
     <div class="danseur-stats-grid">
       <div class="danseur-stat-group">
         <label>{{localize "AGONE.ExperienceDanseur"}}</label>
-        <input type="number" name="system.experience" value="{{system.experience}}" min="0" placeholder="0">
+        <input aria-label='{{localize "AGONE.ExperienceDanseur"}}' type="number" name="system.experience" value="{{system.experience}}" min="0" placeholder="0">
       </div>
       <div class="danseur-stat-group">
         <label>{{localize "AGONE.SaisonSaisonin"}}</label>
-        <select name="system.saison">
+        <select aria-label='{{localize "AGONE.SaisonSaisonin"}}' name="system.saison">
           <option value="" {{#if (eq system.saison "")}}selected{{/if}}>—</option>
           <option value="printemps" {{#if (eq system.saison "printemps")}}selected{{/if}}>{{localize "AGONE.Printemps"}}</option>
           <option value="ete"       {{#if (eq system.saison "ete")}}selected{{/if}}>{{localize "AGONE.Ete"}}</option>

@@ -1,38 +1,38 @@
 <form class="agone sheet actor demon" autocomplete="off">
   <header class="sheet-header">
     <div class="header-portrait">
-      <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" data-tooltip="{{actor.name}}" />
+      <img class="profile-img" src="{{actor.img}}" alt="{{actor.name}}" role="button" tabindex="0" aria-label="{{localize 'AGONE.A11y.ModifierImage'}}" data-action="editImage" data-edit="img" data-tooltip="{{actor.name}}" />
     </div>
     <div class="header-fields">
       <h1 class="charname">
-        <input name="name" type="text" value="{{actor.name}}" placeholder='{{localize "AGONE.NomDemon"}}' />
+        <input aria-label="{{localize 'AGONE.NomDemon'}}" name="name" type="text" value="{{actor.name}}" placeholder='{{localize "AGONE.NomDemon"}}' />
       </h1>
       <div class="header-row secondary-stats">
         <div class="stat-box">
           <label>{{localize "AGONE.Densite"}}</label>
-          <input type="number" name="system.densite.valeur" value="{{system.densite.valeur}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.Densite'}} ({{localize 'AGONE.A11y.Actuel'}})" type="number" name="system.densite.valeur" value="{{system.densite.valeur}}" class="stat-num" />
           <span>/</span>
-          <input type="number" name="system.densite.max" value="{{system.densite.max}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.Densite'}} ({{localize 'AGONE.A11y.Maximum'}})" type="number" name="system.densite.max" value="{{system.densite.max}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.Opacite"}}</label>
-          <input type="number" name="system.opacite" value="{{system.opacite}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.Opacite'}}" type="number" name="system.opacite" value="{{system.opacite}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.MV"}}</label>
-          <input type="number" name="system.mv" value="{{system.mv}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.MV'}}" type="number" name="system.mv" value="{{system.mv}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.VitesseVol"}}</label>
-          <input type="number" name="system.mvVol" value="{{system.mvVol}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.VitesseVol'}}" type="number" name="system.mvVol" value="{{system.mvVol}}" class="stat-num" />
         </div>
         <div class="stat-box">
           <label>{{localize "AGONE.TAI"}}</label>
-          <input type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
+          <input aria-label="{{localize 'AGONE.TAI'}}" type="number" name="system.tai" value="{{system.tai}}" class="stat-num" />
         </div>
         <div class="stat-box npc-text-box">
           <label>{{localize "AGONE.Origine"}}</label>
-          <select name="system.origine">
+          <select aria-label="{{localize 'AGONE.Origine'}}" name="system.origine">
             {{#each origineOptions}}
             <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
             {{/each}}
@@ -59,24 +59,24 @@
         <div class="npc-left-col">
           <div class="combat-card">
             <h3 class="combat-card-title npc-titre-xp">
-              <span class="npc-titre-texte"><i class="fas fa-fist-raised"></i> {{localize "AGONE.Caracteristiques"}}</span>
+              <span class="npc-titre-texte"><i class="fas fa-fist-raised" aria-hidden="true"></i> {{localize "AGONE.Caracteristiques"}}</span>
               <label class="npc-xp-label">{{localize "AGONE.Exp"}}</label>
-              <input type="number" name="system.experience" value="{{system.experience}}" class="stat-num npc-xp-input" min="0" />
+              <input aria-label="{{localize 'AGONE.Exp'}}" type="number" name="system.experience" value="{{system.experience}}" class="stat-num npc-xp-input" min="0" />
               <button type="button" class="btn-icon{{#if showLevelUp}} active{{/if}}" data-action="toggleLevelUpDemon"
                       data-tooltip='{{localize "AGONE.ToggleLevelUpDemon"}}' aria-label='{{localize "AGONE.ToggleLevelUpDemon"}}'>
-                <i class="fas fa-star"></i>
+                <i class="fas fa-star" aria-hidden="true"></i>
               </button>
             </h3>
             {{> systems/agone/templates/actors/parts/caracs-simples.hbs}}
           </div>
 
           <div class="combat-card npc-card-espace">
-            <h3 class="combat-card-title"><i class="fas fa-khanda"></i> {{localize "AGONE.StatsCombat"}}</h3>
+            <h3 class="combat-card-title"><i class="fas fa-khanda" aria-hidden="true"></i> {{localize "AGONE.StatsCombat"}}</h3>
             {{> systems/agone/templates/actors/parts/cstats-simples.hbs}}
             <div class="carac-grid npc-carac-grid npc-bloc-espace">
               <div class="carac-row">
                 <label>{{localize "AGONE.BD"}}</label>
-                <input type="number" name="system.bd" value="{{source.bd}}" class="stat-num" />
+                <input aria-label="{{localize 'AGONE.BD'}}" type="number" name="system.bd" value="{{source.bd}}" class="stat-num" />
                 {{#if badges.bd.length}}
                 {{> systems/agone/templates/actors/parts/badges-bonus.hbs badges=badges.bd}}
                 <span class="derived-val carac-total-val">{{system.bd}}</span>
@@ -84,11 +84,11 @@
               </div>
               <div class="carac-row">
                 <label>{{localize "AGONE.DIF"}}</label>
-                <input type="number" name="system.dif" value="{{system.dif}}" class="stat-num" />
+                <input aria-label="{{localize 'AGONE.DIF'}}" type="number" name="system.dif" value="{{system.dif}}" class="stat-num" />
               </div>
               <div class="carac-row">
                 <label>{{localize "AGONE.ChargeMax"}}</label>
-                <input type="number" name="system.chargeMax" value="{{system.chargeMax}}" class="stat-num" />
+                <input aria-label="{{localize 'AGONE.ChargeMax'}}" type="number" name="system.chargeMax" value="{{system.chargeMax}}" class="stat-num" />
               </div>
             </div>
             <div class="cstats-grid npc-bloc-espace">
@@ -110,23 +110,23 @@
 
           <!-- Identité -->
           <div class="combat-card npc-card-espace">
-            <h3 class="combat-card-title"><i class="fas fa-id-card"></i> {{localize "AGONE.Identite"}}</h3>
+            <h3 class="combat-card-title"><i class="fas fa-id-card" aria-hidden="true"></i> {{localize "AGONE.Identite"}}</h3>
             <div class="carac-grid npc-carac-grid">
               <div class="carac-row">
                 <label>{{localize "AGONE.Sexe"}}</label>
-                <input type="text" name="system.sexe" value="{{system.sexe}}" />
+                <input aria-label="{{localize 'AGONE.Sexe'}}" type="text" name="system.sexe" value="{{system.sexe}}" />
               </div>
               <div class="carac-row">
                 <label>{{localize "AGONE.Taille"}}</label>
-                <input type="text" name="system.taille" value="{{system.taille}}" />
+                <input aria-label="{{localize 'AGONE.Taille'}}" type="text" name="system.taille" value="{{system.taille}}" />
               </div>
               <div class="carac-row">
                 <label>{{localize "AGONE.Masse"}}</label>
-                <input type="text" name="system.masse" value="{{system.masse}}" />
+                <input aria-label="{{localize 'AGONE.Masse'}}" type="text" name="system.masse" value="{{system.masse}}" />
               </div>
               <div class="carac-row">
                 <label>{{localize "AGONE.Age"}}</label>
-                <input type="text" name="system.age" value="{{system.age}}" />
+                <input aria-label="{{localize 'AGONE.Age'}}" type="text" name="system.age" value="{{system.age}}" />
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@
           {{> systems/agone/templates/actors/parts/sante-simple.hbs jauge=system.densite labelJauge=(localize "AGONE.Densite") pct=pdvPercent}}
 
           <div class="combat-card cstats-card">
-            <h3 class="combat-card-title"><i class="fas fa-khanda"></i> {{localize "AGONE.StatsCombat"}}</h3>
+            <h3 class="combat-card-title"><i class="fas fa-khanda" aria-hidden="true"></i> {{localize "AGONE.StatsCombat"}}</h3>
             {{> systems/agone/templates/actors/parts/cstats-simples.hbs}}
           </div>
         </div><!-- /.combat-top-row -->

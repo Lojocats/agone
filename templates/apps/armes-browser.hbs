@@ -86,7 +86,7 @@
         <tr class="ab-row {{#if arme.hasInActor}}ab-has-item{{/if}}" data-arme-idx="{{arme.idx}}">
           <td class="ab-name">
             {{arme.name}}
-            {{#if arme.description}}<span class="ab-desc-tip" data-tooltip="{{arme.description}}"><i class="fas fa-info-circle"></i></span>{{/if}}
+            {{#if arme.description}}<span class="ab-desc-tip" tabindex="0" role="img" aria-label="{{arme.description}}" data-tooltip="{{arme.description}}"><i aria-hidden="true" class="fas fa-info-circle"></i></span>{{/if}}
           </td>
           <td class="ab-style">{{arme.styleLabel}}</td>
           <td class="ab-tai">{{arme.tai}}</td>
@@ -99,10 +99,10 @@
           <td class="ab-req">{{arme.reqFor}} / {{arme.reqAgi}}</td>
           <td class="ab-action">
             {{#if arme.hasInActor}}
-            <i class="fas fa-check ab-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
+            <i role="img" aria-label='{{localize "AGONE.Browser.DejaPosse"}}' class="fas fa-check ab-check" data-tooltip='{{localize "AGONE.Browser.DejaPosse"}}'></i>
             {{else}}
             <button type="button" class="ab-add-btn btn-icon" data-action="addArme" data-tooltip='{{localize "AGONE.Browser.AjouterPersonnage"}}' aria-label='{{localize "AGONE.Browser.AjouterPersonnage"}}'>
-              <i class="fas fa-plus"></i>
+              <i aria-hidden="true" class="fas fa-plus"></i>
             </button>
             {{/if}}
           </td>

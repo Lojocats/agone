@@ -256,7 +256,7 @@
 .agone .sheet-tabs .item.active {
   /* Le texte reste doré : la barre d'onglets est brune, l'accent (bleu/rouge/noir) y est peu lisible.
      Seuls le filet actif et les titres de section (ci-dessous) portent la couleur d'accent. */
-  color: var(--agone-gold);
+  color: var(--agone-gold-light);
   border-bottom-color: var(--agone-accent, var(--agone-gold));
   font-weight: 600;
 }

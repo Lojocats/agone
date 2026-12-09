@@ -3,6 +3,17 @@
 Toutes les évolutions notables du système Agone pour Foundry VTT.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; les versions suivent la numérotation de `system.json`.
 
+## [1.12.1] — 2026-12-09
+
+### Corrigé
+- **Accessibilité — onglets** : les onglets des fiches se parcourent au clavier (Tab pour entrer, flèches, Début/Fin, Entrée ou Espace pour ouvrir), les onglets masqués sont sautés, et le focus reste sur l'onglet quand la fiche se rafraîchit. Les lecteurs d'écran les annoncent comme des onglets.
+- **Accessibilité — champs** : chaque champ des fiches, des navigateurs, du calendrier et du tracker de combat a un nom lu par les lecteurs d'écran (« Agilité – Expérience », « PdV (actuel) »…), au lieu de « zone de texte, 12 ».
+- **Accessibilité — images et badges** : l'image de fiche s'ouvre au clavier ; portraits avec texte alternatif ; portrait et nom du combattant utilisables au clavier dans le tracker ; les badges de réserve et de bonus/malus se lisent au clavier et au lecteur d'écran ; icônes décoratives ignorées par les lecteurs d'écran.
+- **Contraste en mode clair** : les textes dorés sur parchemin (titres d'aspect, boutons d'ajout, « Apprendre », descriptions dépliées, onglet actif…) et les compétences non acquises étaient trop pâles ; ils passent à une teinte lisible (WCAG AA). Le mode sombre est inchangé.
+
+### Tests
+- Tests unitaires d'accessibilité des templates (nom accessible de chaque champ, `alt` des images, éléments cliquables focalisables) et du contraste du doré ; tests Quench des onglets au clavier et de l'image de fiche. Quench : la suppression d'un effet ou d'un modificateur dans l'éditeur d'effets ne reste plus bloquée sur le dialogue de confirmation.
+
 ## [1.12.0] — 2026-12-08
 
 ### Ajouté

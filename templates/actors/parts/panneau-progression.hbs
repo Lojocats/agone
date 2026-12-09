@@ -13,8 +13,8 @@
     </div>
   </div>
   {{#if panneau.sousMinimumCount}}
-  <span class="panneau-sous-min" data-tooltip="{{panneau.sousMinimumListe}}">
-    <i class="fas fa-triangle-exclamation"></i> {{localize "AGONE.SousMinimumRacial"}} : {{panneau.sousMinimumCount}}
+  <span class="panneau-sous-min" data-tooltip="{{panneau.sousMinimumListe}}" tabindex="0">
+    <i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{localize "AGONE.SousMinimumRacial"}} : {{panneau.sousMinimumCount}}
   </span>
   {{/if}}
   <button type="button" class="btn-valider-creation panneau-valider" data-action="validerCreation">
@@ -23,17 +23,17 @@
   {{else}}
   <div class="panneau-xp">
     <span class="panneau-xp-item" data-tooltip='{{localize "AGONE.Exp"}}'>
-      <i class="fas fa-star"></i> {{panneau.xpCourante}} {{localize "AGONE.Exp"}}
+      <i class="fas fa-star" aria-hidden="true"></i> {{panneau.xpCourante}} {{localize "AGONE.Exp"}}
     </span>
     {{#if panneau.reserveTotale}}
     <span class="panneau-xp-item panneau-reserve" data-tooltip='{{localize "AGONE.ReserveLocaleTotale"}}'>
-      <i class="fas fa-piggy-bank"></i> {{panneau.reserveTotale}}
+      <i class="fas fa-piggy-bank" aria-hidden="true"></i> {{panneau.reserveTotale}}
     </span>
     {{/if}}
   </div>
   <button type="button" class="btn-toggle-levelup panneau-toggle-levelup {{#if panneau.modeLevelUp}}active{{/if}}"
           data-action="toggleLevelUp" data-tooltip='{{localize "AGONE.ModeLevelUp"}}'>
-    <i class="fas fa-arrow-up"></i> {{localize "AGONE.ModeLevelUp"}}
+    <i class="fas fa-arrow-up" aria-hidden="true"></i> {{localize "AGONE.ModeLevelUp"}}
   </button>
   {{/if}}
 </div>

@@ -4,7 +4,7 @@
   <!-- ── Compteur de Charges ───────────────────────────────────── -->
   <div class="charges-card">
     <div class="charges-card-header">
-      <i class="fas fa-balance-scale"></i>
+      <i class="fas fa-balance-scale" aria-hidden="true"></i>
       <span class="charges-card-title">{{localize "AGONE.Avantages.ChargesSection"}}</span>
       <span class="charges-card-subtitle">{{localize "AGONE.Avantages.ChargesSubtitle"}}</span>
     </div>
@@ -12,7 +12,7 @@
       <div class="charges-stats-row">
         <div class="charges-stat">
           <span class="charges-stat-label">{{localize "AGONE.Avantages.Budget"}}</span>
-          <input type="number" name="system.ptsCharges.max" value="{{system.ptsCharges.max}}"
+          <input aria-label="{{localize 'AGONE.Avantages.Budget'}}" type="number" name="system.ptsCharges.max" value="{{system.ptsCharges.max}}"
                  class="charges-stat-input" min="0" data-dtype="Number">
         </div>
         <div class="charges-stat-sep">+</div>
@@ -37,7 +37,7 @@
         </div>
       </div>
       {{#if system.chargesJeune}}
-      <p class="charges-note"><i class="fas fa-exclamation-triangle"></i> {{localize "AGONE.Avantages.JeuneNote"}}</p>
+      <p class="charges-note"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> {{localize "AGONE.Avantages.JeuneNote"}}</p>
       {{/if}}
       {{#if system.chargesVieillard}}
       <p class="charges-note">{{localize "AGONE.Avantages.VieillardNote"}}</p>
@@ -51,30 +51,30 @@
     <!-- Colonne Avantages -->
     <div class="av-col">
       <div class="av-col-header">
-        <h4 class="av-col-title av-title"><i class="fas fa-star"></i> {{localize "AGONE.Avantages.Avantages"}}</h4>
+        <h4 class="av-col-title av-title"><i class="fas fa-star" aria-hidden="true"></i> {{localize "AGONE.Avantages.Avantages"}}</h4>
         <button type="button" class="btn-icon compendium-browse" data-pack="agone.dons" data-filter-type="avantage"
                 data-tooltip='{{localize "AGONE.ParcourirDons"}}' aria-label='{{localize "AGONE.ParcourirDons"}}'>
-          <i class="fas fa-search"></i>
+          <i class="fas fa-search" aria-hidden="true"></i>
         </button>
         <button type="button" class="btn-icon item-create" data-type="don" data-categorie="avantage"
                 data-tooltip='{{localize "AGONE.Avantages.CreerAvantage"}}' aria-label='{{localize "AGONE.Avantages.CreerAvantage"}}'>
-          <i class="fas fa-plus"></i>
+          <i class="fas fa-plus" aria-hidden="true"></i>
         </button>
       </div>
       {{#if avantages.length}}
       <ul class="dons-list">
         {{#each avantages as |don|}}
         <li class="don-row item-row" data-item-id="{{don.id}}">
-          <span class="item-drag-handle col-drag" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical"></i></span>
+          <span class="item-drag-handle col-drag" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical" aria-hidden="true"></i></span>
           {{#if don._avSectionLabel}}
           <span class="av-section-badge av-sect-{{don._avSection}}">{{don._avSectionLabel}}</span>
           {{/if}}
-          {{#if don.system.description}}<button type="button" class="desc-bascule" data-desc="{{don.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
+          {{#if don.system.description}}<button type="button" class="desc-bascule" data-desc="{{don.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
           <span class="don-name">{{don.name}}</span>
           <span class="don-cout av-cout-pos">+{{don.system.cout}}</span>
           <div class="row-actions">
-            <a class="btn-icon item-edit" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Modifier"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Modifier"}}'><i class="fas fa-edit"></i></a>
-            <a class="btn-icon item-delete" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash"></i></a>
+            <a class="btn-icon item-edit" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Modifier"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Modifier"}}'><i class="fas fa-edit" aria-hidden="true"></i></a>
+            <a class="btn-icon item-delete" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash" aria-hidden="true"></i></a>
           </div>
         </li>
         {{#if don.system.description}}
@@ -92,30 +92,30 @@
     <!-- Colonne Défauts -->
     <div class="def-col">
       <div class="av-col-header">
-        <h4 class="av-col-title def-title"><i class="fas fa-exclamation-circle"></i> {{localize "AGONE.Defauts"}}</h4>
+        <h4 class="av-col-title def-title"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> {{localize "AGONE.Defauts"}}</h4>
         <button type="button" class="btn-icon compendium-browse" data-pack="agone.dons" data-filter-type="defaut"
                 data-tooltip='{{localize "AGONE.ParcourirDons"}}' aria-label='{{localize "AGONE.ParcourirDons"}}'>
-          <i class="fas fa-search"></i>
+          <i class="fas fa-search" aria-hidden="true"></i>
         </button>
         <button type="button" class="btn-icon item-create" data-type="don" data-categorie="defaut"
                 data-tooltip='{{localize "AGONE.Avantages.CreerDefaut"}}' aria-label='{{localize "AGONE.Avantages.CreerDefaut"}}'>
-          <i class="fas fa-plus"></i>
+          <i class="fas fa-plus" aria-hidden="true"></i>
         </button>
       </div>
       {{#if defauts.length}}
       <ul class="dons-list">
         {{#each defauts as |don|}}
         <li class="don-row item-row" data-item-id="{{don.id}}">
-          <span class="item-drag-handle col-drag" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical"></i></span>
+          <span class="item-drag-handle col-drag" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical" aria-hidden="true"></i></span>
           {{#if don._avSectionLabel}}
           <span class="av-section-badge av-sect-{{don._avSection}} av-defaut-sect">{{don._avSectionLabel}}</span>
           {{/if}}
-          {{#if don.system.description}}<button type="button" class="desc-bascule" data-desc="{{don.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
+          {{#if don.system.description}}<button type="button" class="desc-bascule" data-desc="{{don.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
           <span class="don-name">{{don.name}}</span>
           <span class="don-cout av-cout-neg">{{don.system.cout}}</span>
           <div class="row-actions">
-            <a class="btn-icon item-edit" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Modifier"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Modifier"}}'><i class="fas fa-edit"></i></a>
-            <a class="btn-icon item-delete" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash"></i></a>
+            <a class="btn-icon item-edit" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Modifier"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Modifier"}}'><i class="fas fa-edit" aria-hidden="true"></i></a>
+            <a class="btn-icon item-delete" data-item-id="{{don.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0" aria-label='{{localize "AGONE.Supprimer"}}'><i class="fas fa-trash" aria-hidden="true"></i></a>
           </div>
         </li>
         {{#if don.system.description}}
@@ -136,12 +136,12 @@
   <div class="bonus-supp-section">
     <div class="bonus-supp-header">
       <h4 class="section-title" style="margin:0">
-        <i class="fas fa-sliders-h"></i>
+        <i class="fas fa-sliders-h" aria-hidden="true"></i>
         {{localize "AGONE.Avantages.BonusSupp.Titre"}}
       </h4>
       <button type="button" class="btn-icon bonus-supp-add"
               data-tooltip='{{localize "AGONE.Avantages.BonusSupp.Ajouter"}}' aria-label='{{localize "AGONE.Avantages.BonusSupp.Ajouter"}}'>
-        <i class="fas fa-plus"></i>
+        <i class="fas fa-plus" aria-hidden="true"></i>
       </button>
     </div>
     {{#if bonusAttributsSupp.length}}
@@ -159,13 +159,13 @@
         {{#each bonusAttributsSupp as |entry|}}
         <tr data-idx="{{@index}}">
           <td>
-            <select class="bonus-supp-field" data-field="categorie">
+            <select class="bonus-supp-field" data-field="categorie" aria-label="{{localize 'AGONE.Avantages.BonusSupp.Categorie'}}">
               <option value="avantage" {{#if (eq entry.categorie "avantage")}}selected{{/if}}>{{localize "AGONE.Avantage"}}</option>
               <option value="defaut"   {{#if (eq entry.categorie "defaut")}}selected{{/if}}>{{localize "AGONE.Defaut"}}</option>
             </select>
           </td>
           <td>
-            <select class="bonus-supp-field" data-field="attribut">
+            <select class="bonus-supp-field" data-field="attribut" aria-label="{{localize 'AGONE.Avantages.BonusSupp.Attribut'}}">
               <optgroup label="{{localize "AGONE.Aspects"}}">
                 <option value="corps"        {{#if (eq entry.attribut "corps")}}selected{{/if}}>{{localize "AGONE.Corps"}}</option>
                 <option value="esprit"       {{#if (eq entry.attribut "esprit")}}selected{{/if}}>{{localize "AGONE.Esprit"}}</option>
@@ -195,17 +195,17 @@
             </select>
           </td>
           <td>
-            <input type="number" class="bonus-supp-field bonus-supp-val"
+            <input type="number" aria-label="{{localize 'AGONE.Avantages.BonusSupp.Valeur'}}" class="bonus-supp-field bonus-supp-val"
                    data-field="valeur" value="{{entry.valeur}}" />
           </td>
           <td>
-            <input type="text" class="bonus-supp-field bonus-supp-desc"
+            <input type="text" aria-label="{{localize 'AGONE.Avantages.BonusSupp.Description'}}" class="bonus-supp-field bonus-supp-desc"
                    data-field="description" value="{{entry.description}}" placeholder="…" />
           </td>
           <td>
             <button type="button" class="btn-icon bonus-supp-delete"
                     data-idx="{{@index}}" data-tooltip='{{localize "AGONE.Supprimer"}}' aria-label='{{localize "AGONE.Supprimer"}}'>
-              <i class="fas fa-trash"></i>
+              <i class="fas fa-trash" aria-hidden="true"></i>
             </button>
           </td>
         </tr>

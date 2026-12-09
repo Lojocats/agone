@@ -5,7 +5,7 @@
   <div class="perf-stats-bar">
     <div class="perf-stat-item">
       <label>{{localize "AGONE.Perfidie"}}</label>
-      <input type="number" name="system.perfidie" value="{{system.perfidie}}" class="stat-num" min="0" />
+      <input aria-label="{{localize 'AGONE.Perfidie'}}" type="number" name="system.perfidie" value="{{system.perfidie}}" class="stat-num" min="0" />
     </div>
     <div class="perf-stat-separator"></div>
     <div class="perf-stat-item">
@@ -30,7 +30,7 @@
         <h3 class="section-title">{{localize "AGONE.PeinesPerfidie"}}</h3>
         {{#if isOwner}}
         <button type="button" class="btn-icon compendium-browse" data-pack="agone.peines" data-tooltip="{{localize "AGONE.OuvrirListePeines"}}" aria-label="{{localize 'AGONE.OuvrirListePeines'}}">
-          <i class="fas fa-search"></i>
+          <i class="fas fa-search" aria-hidden="true"></i>
         </button>
         {{/if}}
       </div>
@@ -40,7 +40,7 @@
         <thead>
           <tr>
             <th class="item-drag-handle-col"></th>
-            <th class="peine-col-desc"><button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i class="fas fa-angles-down"></i></button></th>
+            <th class="peine-col-desc"><button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i class="fas fa-angles-down" aria-hidden="true"></i></button></th>
             <th>{{localize "AGONE.NomPeine"}}</th>
             <th>{{localize "AGONE.NoirEffect"}}</th>
             <th>{{localize "AGONE.Bienfaits"}}</th>
@@ -50,8 +50,8 @@
         <tbody>
           {{#each peines as |peine|}}
           <tr class="peine-row item-row" data-item-id="{{peine.id}}">
-            <td class="item-drag-handle" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical"></i></td>
-            <td class="peine-col-desc"><button type="button" class="desc-bascule" data-desc="{{peine.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button></td>
+            <td class="item-drag-handle" data-tooltip='{{localize "AGONE.Deplacer"}}' aria-label='{{localize "AGONE.Deplacer"}}'><i class="fas fa-grip-vertical" aria-hidden="true"></i></td>
+            <td class="peine-col-desc"><button type="button" class="desc-bascule" data-desc="{{peine.id}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button></td>
             <td class="peine-name"><a class="item-edit" data-item-id="{{peine.id}}" data-tooltip='{{localize "AGONE.Peine.Modifier"}}' role="button" tabindex="0">{{peine.name}}</a></td>
             <td class="peine-noir">
               {{#if (eq peine.system.noirEffect "corps")}}
@@ -66,16 +66,16 @@
               {{#if peine.system.bienfait}}
                 {{#if peine.system.bienfaitAcquis}}
                   <span class="pn-bienfait-acquis" data-tooltip='{{localize "AGONE.PerfidieBienfaitAcquis" nom=peine.system.bienfait}}'>
-                    <i class="fas fa-star"></i> {{peine.system.bienfait}}
+                    <i class="fas fa-star" aria-hidden="true"></i> {{peine.system.bienfait}}
                   </span>
                 {{else if isOwner}}
                   <button type="button" class="pn-acquerir-btn" data-action="acquerirBienfait" data-item-id="{{peine.id}}"
                           data-tooltip='{{localize "AGONE.AcquerirBienfait"}} « {{peine.system.bienfait}} »'>
-                    <i class="fas fa-unlock"></i> {{peine.system.bienfait}}
+                    <i class="fas fa-unlock" aria-hidden="true"></i> {{peine.system.bienfait}}
                   </button>
                 {{else}}
                   <span class="pn-bienfait-dispo" data-tooltip='{{peine.system.bienfait}} {{localize "AGONE.PerfidieNonAcquis"}}'>  
-                    <i class="fas fa-lock"></i> {{peine.system.bienfait}}
+                    <i class="fas fa-lock" aria-hidden="true"></i> {{peine.system.bienfait}}
                   </span>
                 {{/if}}
                 {{#if peine._bienfaitDescription}}<i class="fas fa-info-circle pn-bienfait-info" data-tooltip="{{peine._bienfaitDescription}}" data-tooltip-class="agone-tooltip-texte"></i>{{/if}}
@@ -85,11 +85,11 @@
             </td>
             <td class="peine-actions">
               <a class="item-edit" data-item-id="{{peine.id}}" data-tooltip='{{localize "AGONE.Peine.Modifier"}}' aria-label='{{localize "AGONE.Peine.Modifier"}}' role="button" tabindex="0">
-                <i class="fas fa-edit fa-xs"></i>
+                <i class="fas fa-edit fa-xs" aria-hidden="true"></i>
               </a>
               {{#if isOwner}}
               <a class="item-delete" data-item-id="{{peine.id}}" data-tooltip='{{localize "AGONE.Supprimer"}}' aria-label='{{localize "AGONE.Supprimer"}}' role="button" tabindex="0">
-                <i class="fas fa-trash fa-xs"></i>
+                <i class="fas fa-trash fa-xs" aria-hidden="true"></i>
               </a>
               {{/if}}
             </td>
@@ -120,14 +120,14 @@
     <div class="bienfaits-perfidie-section desc-groupe">
       <h3 class="section-title">
         {{localize "AGONE.BienfaitsPerfidie"}}
-        <button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i class="fas fa-angles-down"></i></button>
+        <button type="button" class="desc-bascule-tout" aria-expanded="false" aria-label="{{localize 'AGONE.DescriptionsToutes'}}"><i class="fas fa-angles-down" aria-hidden="true"></i></button>
       </h3>
       <ul class="bienfaits-perfidie-list">
         {{#each bienfaitsActifsPerfidie as |b|}}
         <li class="bienfait-perfidie-item">
           <div class="bienfait-perfidie-header">
-            {{#if b.description}}<button type="button" class="desc-bascule" data-desc="bienfait:{{b.name}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
-            <i class="fas fa-star pn-star-icon"></i>
+            {{#if b.description}}<button type="button" class="desc-bascule" data-desc="bienfait:{{b.name}}" aria-expanded="false" aria-label="{{localize 'AGONE.VoirDescription'}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>{{else}}<span class="desc-bascule-vide"></span>{{/if}}
+            <i class="fas fa-star pn-star-icon" aria-hidden="true"></i>
             <strong>{{b.name}}</strong>
             <span class="bienfait-peines-src">({{b.sourceNames}})</span>
           </div>

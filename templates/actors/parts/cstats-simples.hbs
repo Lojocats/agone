@@ -6,9 +6,9 @@
   <div class="cstat-item cstat-{{s.cle}}" data-tooltip="{{localize s.tooltipKey}}{{#if s.formule}}&#10;{{s.formule}}{{/if}}">
     {{#if s.action}}
     <button type="button" class="cstat-roll" data-action="{{s.action}}"
-            data-tooltip='{{localize s.actionKey}}' aria-label='{{localize s.actionKey}}'><i class="fas {{s.icone}}"></i></button>
+            data-tooltip='{{localize s.actionKey}}' aria-label='{{localize s.actionKey}}'><i class="fas {{s.icone}}" aria-hidden="true"></i></button>
     {{else}}
-    <span class="cstat-roll cstat-passive"><i class="fas {{s.icone}}"></i></span>
+    <span class="cstat-roll cstat-passive"><i class="fas {{s.icone}}" aria-hidden="true"></i></span>
     {{/if}}
     <span class="cstat-score">{{s.valeur}}</span>
     <span class="cstat-label">{{localize s.labelKey}}</span>

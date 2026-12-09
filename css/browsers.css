@@ -576,7 +576,7 @@
   flex: 0 0 auto;
 }
 .agone-browser .browser-perso-effets {
-  color: var(--agone-gold);
+  color: var(--agone-txt-or, #7a5a00);
   font-size: 10px;
 }
 .agone-browser .browser-perso-source {

@@ -55,7 +55,7 @@
         <tr class="cb-row {{#if c.count}}cb-row-owned{{/if}}">
           <td class="cb-name">
             {{c.displayName}}
-            {{#if c.count}}<span class="cb-count-badge" data-tooltip='{{localize "AGONE.Ui.PossedeeNFois" n=c.count}}'>x{{c.count}}</span>{{/if}}
+            {{#if c.count}}<span class="cb-count-badge" aria-label='{{localize "AGONE.Ui.PossedeeNFois" n=c.count}}' data-tooltip='{{localize "AGONE.Ui.PossedeeNFois" n=c.count}}'>x{{c.count}}</span>{{/if}}
           </td>
           <td><span class="cb-fam-badge fam-{{c.famille}}">{{c.famille}}</span></td>
           <td class="cb-attr">{{c.attributLabel}}</td>
@@ -63,7 +63,7 @@
             <button type="button" class="cb-add-btn" data-action="addCompetence"
                     data-name="{{c.name}}" data-attribut-lie="{{c.attributLie}}"
                     data-tooltip='{{localize "AGONE.Ui.AjouterNom" nom=c.name}}' aria-label='{{localize "AGONE.Ui.AjouterNom" nom=c.name}}'>
-              <i class="fas fa-plus"></i>
+              <i aria-hidden="true" class="fas fa-plus"></i>
             </button>
           </td>
         </tr>

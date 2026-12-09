@@ -1,5 +1,16 @@
 {
   "AGONE": {
+    "A11y": {
+      "Actuel": "actuel",
+      "Maximum": "maximum",
+      "Courante": "courante",
+      "Totale": "totale",
+      "BonusDePdV": "Bonus +1d10 aux PdV",
+      "Actif": "actif",
+      "ModifierImage": "Modifier l'image",
+      "StatEffet": "Statistique modifiée"
+    },
+
     "BonusSpecialite": "Bonus de spécialité",
     "NouvelDemon": "Nouveau Démon",
     "NouvelPeine": "Nouvelle Peine",

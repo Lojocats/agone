@@ -1,22 +1,22 @@
 <form class="agone sheet item don" autocomplete="off">
   <header class="sheet-header">
-    <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
+    <img alt="{{item.name}}" role="button" tabindex="0" aria-label='{{localize "AGONE.A11y.ModifierImage"}}' class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" data-tooltip="{{item.name}}" />
     <div class="header-fields">
-      <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.Nom"}}' /></h1>
+      <h1 class="charname"><input aria-label='{{localize "AGONE.Nom"}}' name="name" type="text" value="{{item.name}}" placeholder='{{localize "AGONE.Nom"}}' /></h1>
     </div>
   </header>
   <section class="sheet-body">
     <div class="item-form-grid">
       <div class="form-group">
         <label>{{localize "AGONE.Categorie"}}</label>
-        <select name="system.categorie">
+        <select aria-label='{{localize "AGONE.Categorie"}}' name="system.categorie">
           <option value="avantage" {{#if (eq system.categorie "avantage")}}selected{{/if}}>{{localize "AGONE.Avantage"}}</option>
           <option value="defaut" {{#if (eq system.categorie "defaut")}}selected{{/if}}>{{localize "AGONE.Defaut"}}</option>
         </select>
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.TypeCharge"}}</label>
-        <select name="system.typeCharge">
+        <select aria-label='{{localize "AGONE.TypeCharge"}}' name="system.typeCharge">
           <option value="" {{#if (eq system.typeCharge "")}}selected{{/if}}>—</option>
           {{#each typeChargeOptions as |opt|}}
           <option value="{{opt.key}}" {{#if (eq ../system.typeCharge opt.key)}}selected{{/if}}>{{opt.label}}</option>
@@ -25,7 +25,7 @@
       </div>
       <div class="form-group">
         <label>{{localize "AGONE.Cout"}}</label>
-        <input type="number" name="system.cout" value="{{system.cout}}" class="stat-num" />
+        <input aria-label='{{localize "AGONE.Cout"}}' type="number" name="system.cout" value="{{system.cout}}" class="stat-num" />
       </div>
     </div>
     <div class="form-group description-group">
